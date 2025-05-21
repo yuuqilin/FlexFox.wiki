@@ -9,7 +9,7 @@ FlexFox の概要と、Firefox の使用体験をどのように向上させる�
 ## 🕒 更新履歴  
 リリースごとの変更点や更新内容を掲載しています。
 
-- [[Earlier-Update-History-(Japanese)|過去の更新履歴]]
+- [[過去の更新履歴|Earlier-Update-History-(Japanese)]]
 
 ## 📘 ユーザーガイド  
 セットアップ手順、カスタマイズ方法、使用例などを紹介します。

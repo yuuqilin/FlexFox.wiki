@@ -9,7 +9,7 @@ Learn more about what FlexFox is and how it enhances your Firefox experience.
 ## 🕒 Version History  
 Changelog and update notes for each release.
 
-- [[Earlier-Update-History-(English)|Earlier update history]]
+- [[Earlier update history|Earlier-Update-History-(English)]]
 
 ## 📘 User Guide  
 Setup instructions, customization tips, and usage examples.

@@ -9,7 +9,7 @@
 ## 🕒 版本历史  
 每个版本的更新日志和变更说明。
 
-- [[Earlier-Update-History-(Simplified-Chinese)|较早的更新记录]]
+- [[较早的更新记录|Earlier-Update-History-(Simplified-Chinese)]]
 
 ## 📘 使用指南  
 安装步骤、自定义技巧和使用示例。
