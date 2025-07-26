@@ -3,6 +3,78 @@
 This page contains update logs from earlier versions of FlexFox.  
 For the latest changes, see the main README.
 
+<a id="updates-top-3.8"></a>
+<details>
+<summary>📦 <b>Updates in v3.8.x</b></summary>
+
+**v3.8.3**
+* Fixed an issue where `z-index` changes did not respect transition delays.
+* Resolved a timing issue where tab icons in the native vertical tabs layout shifted too early on hover.
+* Adjusted the default collapse speed for better compatibility with horizontal tab mode.
+
+**v3.8.2**
+* Improved shadow rendering when `uc.flex.enable-rounded-web-content` is enabled and DevTools is open.
+* Fixed background color bleeding along the edge shared by the webpage container and DevTools when docked.
+* Refactored the internal handling of `uc.flex.enable-rounded-web-content`.
+* Updated the behavior of `uc.flex.fully-hide-toolbox` and the "Hide Topbar" shortcut.
+
+**v3.8.1**
+* Updated how background color is handled during page load. It now always follows the color scheme set in **Website appearance**, regardless of whether `uc.flex.enable-rounded-web-content` is enabled.
+
+**v3.8.0**
+* Fixed a screen flicker issue that occurred when loading pages.
+* The background color during page load now follows the color scheme set in **Website appearance** if `uc.flex.enable-rounded-web-content` is disabled. When this option is enabled, the background color instead follows the current theme.
+
+**v3.7.9**
+* Fixed a regression from v3.7.7 where the sidebar stripe could not expand when `uc.flex.disable-sidebery-autohide` was enabled.
+* Refactored the z-index logic for the sidebar.
+* Deprecated the `--uc-web-content-margin-small` and `--uc-web-content-margin-large` variables in favor of a unified `--uc-web-content-margin`.
+
+**v3.7.8**
+* Fixed a regression in v3.7.7 where the sidebar stripe would not appear when Sidebery is fully hidden or in fullscreen mode.
+* Fixed an issue where the sidebar stripe failed to expand when using the new sidebar layout without native vertical tabs.
+* Fixed several cases where page shadows failed to appear above the toolbar or sidebar, and page margins were missing.
+
+**v3.7.7**
+* Fixed missing transition effects when collapsing the native vertical tabs or the sidebar header.
+* Fixed an issue where opening the sidebar panel while using **Expand sidebar on hover** and keeping the sidebar expanded would overlap the native vertical tabs.
+* Fixed a visual bug where page shadows could not overlay the sidebar stripe when Sidebery is active.
+* Adjusted the collapse transition of Sidebery when `uc.flex.sidebery-fast-hover-expand` is enabled.
+
+**v3.7.6**
+* Added a new menu icon and fixed a display issue with an existing one.
+
+**v3.7.5**
+* Refined the animation behavior introduced in v3.7.4 and fixed a flickering issue that occurred when Sidebery was collapsed.
+
+**v3.7.4**
+* Improved behavior when `uc.flex.sidebery-slow-hover-expand` is enabled. When Sidebery is in a collapsed state, clicking the root of a tree-style tab will now switch to the root tab, instead of collapsing the entire tree branch.
+
+**v3.7.3**
+* Fixed an issue where the findbar appeared too high in fullscreen mode, causing it to be covered when the navigation bar was revealed.
+* Corrected overlapping borders and divider lines between the sidebar tool area and the native vertical tabs.
+* Fixed an issue where clicking a tab in Sidebery before it fully expanded (when `uc.flex.sidebery-slow-hover-expand` was enabled) could cause the tab to close unintentionally.
+
+**v3.7.2**
+* Fixed an issue where tree indent lines appeared too early during Sidebery's expansion animation.
+
+**v3.7.1**
+* Fixed an issue where the margin area around web content appeared in a different color from the toolbar when `uc.flex.enable-rounded-web-content` was enabled in horizontal tab mode.
+* Fixed an issue where the sidebar toggle button icon could not be hidden when both `uc.flex.revert-to-original-sidebar-icon` and `uc.flex.auto-hide-navbar-icons` were enabled.
+* Added a new option `uc.flex.remove-sidebar-stripe`, which removes the sidebar stripe when Sidebery is active. To access other sidebar tools or extensions, press <kbd>F1</kbd> in vertical tabs mode to show the sidebar tool buttons, or <kbd>Ctrl</kbd> + <kbd>B</kbd> in horizontal tabs mode to restore the sidebar header.  
+
+   <img src="https://github.com/yuuqilin/media-assets/blob/FlexFox/assets/remove-sidebar-stripe.gif" alt="Sidebar stripe removed" width="55%" />
+
+**v3.7.0**
+* Improved the expand/collapse animation of Sidebery to eliminate flickering during hover.
+  (Previously, inconsistent transitions in `padding` and auto-calculated `width` caused tabs to shift in multiple steps instead of moving smoothly, resulting in a jittery or shaky visual effect.)
+* Fixed a timing mismatch between the sidebar and Sidebery animations when `uc.flex.sidebery-slow-hover-expand` is enabled.
+* Variables controlling sidebar transition speed are now also defined in `uc-sidebery.css` to allow Sidebery's internal animations to stay in sync with the outer container.
+  If you've customized the animation speed by copying variables from `uc-variables.css` to `uc-user-settings.css`, you must also copy the corresponding definitions (including the correct `@media` query and `#root` selector) from `uc-sidebery.css` to `uc-custom-content.css`, using the same values. This ensures consistent timing across both userChrome and userContent stylesheets.
+
+<a href="#updates-top-3.8">🔝 Back to top of this section</a>
+</details>
+
 <a id="updates-top-3.6"></a>
 <details>
 <summary>📦 <b>Updates in v3.6.x</b></summary>

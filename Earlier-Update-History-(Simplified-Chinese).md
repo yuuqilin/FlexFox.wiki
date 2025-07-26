@@ -3,6 +3,78 @@
 本页面汇总了 FlexFox 较早版本的更新记录。  
 关于最新版本的更新内容，请参见主仓库的 README。
 
+<a id="updates-top-3.8"></a>
+<details>
+<summary>📦 <b>v3.8.x 更新记录</b></summary>
+
+**v3.8.3**
+* 修复了 `z-index` 的变更未遵循动画延迟的问题。
+* 修正了在原生垂直标签页中，悬停时图标提前移动的问题。
+* 为兼容横向标签页模式，调整了默认的折叠速度。
+
+**v3.8.2**
+* 优化了在启用 `uc.flex.enable-rounded-web-content` 且打开开发者工具时的阴影显示效果。
+* 修复了开发者工具打开时，网页容器与工具同侧边缘出现的背景颜色溢出问题。
+* 重构了 `uc.flex.enable-rounded-web-content` 的内部处理方式。
+* 调整了 `uc.flex.fully-hide-toolbox` 和 “隐藏顶部栏” 快捷键的行为逻辑。
+
+**v3.8.1**
+* 调整了网页加载过程中的背景颜色处理方式。无论是否启用 `uc.flex.enable-rounded-web-content`，背景颜色现在都会根据“网站外观”中设置的配色模式显示为浅色或深色。
+
+**v3.8.0**
+* 修复了加载网页时出现的闪烁问题。
+* 当未启用 `uc.flex.enable-rounded-web-content` 时，网页加载过程中的背景颜色将根据“网站外观”中设置的配色模式显示为浅色或深色。启用该选项时，背景颜色将根据当前主题显示。
+
+**v3.7.9**
+* 修复了 v3.7.7 引入的回退问题：当启用 `uc.flex.disable-sidebery-autohide` 时，侧栏彩带无法展开。
+* 重构了侧栏的 z-index 处理逻辑。
+* 废弃了 `--uc-web-content-margin-small` 和 `--uc-web-content-margin-large` 变量，统一改用 `--uc-web-content-margin`。
+
+**v3.7.8**
+* 修复 v3.7.7 引入的问题，在完全隐藏 Sidebery 或进入全屏模式时，侧栏彩带无法显示的问题。
+* 修复在启用新版侧栏但未使用原生垂直标签页时，侧栏彩带无法展开的问题。
+* 修复多种情况下，网页阴影无法覆盖工具栏或侧栏，以及网页边距未正确添加的问题。
+
+**v3.7.7**
+* 修复折叠原生垂直标签页或侧栏标题时，动画过渡效果失效的问题。
+* 修复开启“悬停时展开侧栏”并保持侧栏展开状态时，打开侧栏面板会遮挡原生垂直标签页的问题。
+* 修复在 Sidebery 活动时，网页区域的阴影无法覆盖侧栏彩带的问题。
+* 修正启用 `uc.flex.sidebery-fast-hover-expand` 时，Sidebery 折叠动画的过渡效果。
+
+**v3.7.6**
+* 新增一个菜单图标，并修复了一个现有图标的显示问题。
+
+**v3.7.5**
+* 优化了 v3.7.4 中引入的动画效果，修复了 Sidebery 折叠时出现的闪烁问题。
+
+**v3.7.4**
+* 改进了在启用 `uc.flex.sidebery-slow-hover-expand` 时，Sidebery 处于折叠状态下，点击树形标签页的根节点时，能够切换到根节点标签页，而不是折叠整个树分支。
+
+**v3.7.3**
+* 修复了在全屏模式下，查找栏位置过高导致被导航栏遮挡的问题。
+* 调整了侧栏工具区域与原生垂直标签页之间边框和分隔线重复显示的问题。
+* 修复启用 `uc.flex.sidebery-slow-hover-expand` 时，在 Sidebery 尚未完全展开前点击标签页可能会意外关闭标签页的问题。
+
+**v3.7.2**
+* 修复 Sidebery 展开时树状缩进线提前出现，未与动画同步的问题。
+
+**v3.7.1**
+* 修复在水平标签页模式下启用 `uc.flex.enable-rounded-web-content` 时，网页内容周围的间距区域背景颜色与工具栏不一致的问题。
+* 修复同时启用 `uc.flex.revert-to-original-sidebar-icon` 和 `uc.flex.auto-hide-navbar-icons` 时，侧边栏开关按钮图标无法隐藏的问题。
+* 新增选项 `uc.flex.remove-sidebar-stripe`，在 Sidebery 激活时可移除侧边栏彩带。如需切换到其他侧边栏工具或扩展，垂直标签页模式下可按 <kbd>F1</kbd> 显示工具按钮，水平模式下可按 <kbd>Ctrl</kbd> + <kbd>B</kbd> 恢复显示侧边栏表头。  
+
+   <img src="https://github.com/yuuqilin/media-assets/blob/FlexFox/assets/remove-sidebar-stripe.gif" alt="移除侧边栏彩带" width="55%" />
+
+**v3.7.0**
+* 改进了 Sidebery 的展开与收起动画，解决了悬停时标签页抖动的问题。
+  （旧版在动画过程中，padding 和自动计算的宽度不协调，导致标签页位置阶段性跳动，无法顺畅过渡，看起来会有明显的抖动感。）
+* 修复启用 `uc.flex.sidebery-slow-hover-expand` 后，侧边栏与 Sidebery 的动画时序不同步的问题。
+* 为了让 Sidebery 内部的动画与外部容器保持同步，现在在 `uc-sidebery.css` 中也定义了控制展开动画的变量。
+  如果你曾将 `uc-variables.css` 中的变量复制到 `uc-user-settings.css` 来自定义动画时间，请务必也将对应的定义（包含正确的 `@media` 查询语句和 `#root` 选择器）从 `uc-sidebery.css` 复制到 `uc-custom-content.css`，并使用相同的数值。这样才能确保 userChrome 和 userContent 样式之间的动画效果保持一致。
+
+<a href="#updates-top-3.8">🔝 返回本段顶部</a>
+</details>
+
 <a id="updates-top-3.6"></a>
 <details>
 <summary>📦 <b>v3.6.x 更新记录</b></summary>
