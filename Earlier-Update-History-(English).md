@@ -3,6 +3,188 @@
 This page contains update logs from earlier versions of FlexFox.  
 For the latest changes, see the main README.
 
+<a id="updates-top-4.0"></a>
+<details>
+<summary>📦 <b>Updates in v4.x.x</b></summary>
+
+**v4.5.1**
+* Fixed a regression introduced in Firefox v142 where enabling “Customize Sidebar” → “Expand sidebar on hover” caused the native vertical tabs to repeatedly expand and collapse. [Bug 1957008](https://bugzilla.mozilla.org/show_bug.cgi?id=1957008)  
+  (Note: This option disables FlexFox optimizations, so it is not recommended for everyday use.)
+* Corrected the width of the find bar, which could display too short or too long under different text zoom levels.
+* Added new variables for customizing the background and border colors of pinned and active tabs:
+  * For **native vertical tabs**, add these to `components\uc-user-settings.css`:
+    ```css
+    /* Border color for pinned tabs */
+    --uc-vt-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* Border color for unloaded pinned tabs */
+    --uc-vt-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* Background color for the active tab */
+    --uc-vt-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* Inner border shadow (outline) for the active tab */
+    --uc-vt-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* Drop shadow beneath the active tab */
+    --uc-vt-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+  * For **Sidebery**, add these to `content\uc-custom-content.css`:
+    ```css
+    /* Border color for pinned tabs */
+    --uc-sb-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* Border color for unloaded pinned tabs */
+    --uc-sb-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* Background color for the active tab */
+    --uc-sb-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* Inner border shadow (outline) for the active tab */
+    --uc-sb-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* Drop shadow beneath the active tab */
+    --uc-sb-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+* Adjusted the appearance of unloaded tabs in native vertical tabs to match Sidebery's behavior:
+  * Firefox has two built-in preferences controlling unloaded tabs:
+    * `browser.tabs.fadeOutExplicitlyUnloadedTabs` — controls discarded tabs (default: enabled)
+    * `browser.tabs.fadeOutUnloadedTabs` — controls pending tabs restored at startup (default: disabled)
+  * In Firefox's default behavior, discarded and pending tab icons are grayscaled and faded, but the tab labels remain fully opaque.
+  * FlexFox changes this to match Sidebery: both icons and labels fade together, while icons remain in color. This provides a more consistent and recognizable look.
+  * To get the same effect as Sidebery, enable both preferences. If you prefer not to use this feature, disable them instead.
+
+**v4.5.0**
+* Rebuilt Sidebery expand/collapse animation for smoother transitions without jitter.
+* Centered and aligned Sidebery with sidebar buttons.
+* Improved appearance of native vertical tabs:
+  * Unified style with Sidebery for seamless switching.
+  * Softer tab group labels to reduce distraction.
+  * Merged sound indicator with site icon to save space.
+  * Clearer highlight for the active tab to make navigation easier.
+  * Changed pinned tabs from bright backgrounds to subtle outlines for better clarity.
+* Reworked pinned tab panel:
+  * Added `uc.flex.max-visible-horizontal-pinned-tabs` to set how many pinned tabs are shown per row (2–5, default 5).
+  * Works with both Sidebery and native vertical tabs.
+  * Extended `uc.flex.max-visible-vertical-pinned-tabs` option to allow `0` (no limit), so the panel can expand with tab count.
+* Improved separator between pinned and regular tabs:
+  * Controlled by `uc.flex.show-pin-tabs-separator-in-expanded-state` (disabled by default).
+  * Shortened and centered the handle to reduce visual distraction.
+  * Expands to full length only when hovered, keeping resizing available without interfering with normal tab access.
+* Improved logic for bookmark star hover and editing states to better match expected actions.
+* Fixed background bleed issue on rounded corners when browser and website theme modes differ.
+* Fixed a regression in Nightly v144 that broke sidebar tool expansion. [Bug 1972629](https://bugzilla.mozilla.org/show_bug.cgi?id=1972629)  
+  <p>
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-resize.webp"
+         alt="New native vertical tabs design, splitter in hover state for resizing the panel"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-collapsed.webp"
+         alt="New native vertical tabs design, splitter appearance with the panel collapsed"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-expanded.webp"
+         alt="New native vertical tabs design, splitter appearance with the panel expanded"
+         height="510" hspace=15 />
+  </p>
+
+**v4.0.5**
+* Added support for the new collapsed tab group overflow counter introduced in v142. [Bug 1949401](https://bugzilla.mozilla.org/show_bug.cgi?id=1949401)
+* Updated the appearance of tab groups, including size and alignment adjustments.
+* Unified the expanded width of native vertical tabs and Sidebery. Both now share the same width, and the option `uc.flex.increase-sidebery-expanded-width` can be used to extend the width for native vertical tabs.
+* Fixed an issue where pinned tab width changed too early when hovering over native vertical tabs.
+* Fixed a visual glitch in the translucent effect on built-in pages introduced in v4.0.4.
+* Added translucent background support for the PDF viewer window and menus when Mica or a custom wallpaper is enabled with `browser.tabs.allow_transparent_browser`.
+* Fixed misaligned menu icons at different display scaling levels.
+* Fixed native vertical tabs not centering correctly under different display scaling levels.
+
+**v4.0.4**
+* Fixed an issue in Nightly v143 where translucent backgrounds for built-in pages stopped working. [Bug 1980414](https://bugzilla.mozilla.org/show_bug.cgi?id=1980414)
+* Fixed a problem introduced in v141 where the theme background image was misaligned between the Bookmarks Toolbar and Navigation Bar, causing a visible break. [Bug 1971941](https://bugzilla.mozilla.org/show_bug.cgi?id=1971941)
+* Fixed an alignment issue where the tab highlight in collapsed native vertical tabs was not centered. #17
+* Adjusted the inner shadow effect when the address bar is focused. #17
+* Added new variables for customizing the colors of macOS-style window control buttons. #17
+
+  ```css
+    --uc-osx-ctrls-close-fill
+    --uc-osx-ctrls-maximize-fill
+    --uc-osx-ctrls-minimize-fill
+    --uc-osx-ctrls-close-stroke
+    --uc-osx-ctrls-maximize-stroke
+    --uc-osx-ctrls-maximize-restore-stroke
+    --uc-osx-ctrls-minimize-stroke
+  ```
+
+**v4.0.3**
+* Fixed layout issues caused by changes in Nightly v143, including misaligned theme background when the menu bar is enabled and incorrect sidebar stripe positioning when `uc.flex.disable-bookmarks-autohide` is set. [Bug 1979014](https://bugzilla.mozilla.org/show_bug.cgi?id=1979014)
+* Restored sidebar stripe color in horizontal tab mode, which was lost due to changes in Firefox 141 Beta 2. [Bug 1973777](https://bugzilla.mozilla.org/show_bug.cgi?id=1973777)
+
+**v4.0.2**
+* Fixed an issue caused by changes in Nightly v143 that prevented colored bookmark subfolder icons from displaying properly. [Bug 1979338](https://bugzilla.mozilla.org/show_bug.cgi?id=1979338)
+* Restored the bottom separator for collapsed vertical tabs, which was missing due to changes in Nightly v143. [Bug 1977243](https://bugzilla.mozilla.org/show_bug.cgi?id=1977243)
+* Corrected a visual alignment issue with collapsed vertical tabs introduced in Nightly v143. Tabs and icons were slightly offset to the left and no longer centered. [Bug 1936927](https://bugzilla.mozilla.org/show_bug.cgi?id=1936927)
+
+**v4.0.1**
+* When using a Mica backdrop or custom wallpaper with `browser.tabs.allow_transparent_browser` enabled:
+  * Added translucent backgrounds for built-in pages like **Settings**, **Add-ons Manager**, and **New Tab**.  
+
+    <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/translucent-about-preferences.webp" alt="Translucent background effect applied to the Settings (`about:preferences`) page" width="96%" />
+    
+  * Enabled background blur for the address bar dropdown and the find bar.
+  * In custom wallpaper mode, the blur effect for the dropdown is fully visible, including areas over the navigation bar.
+* In custom wallpaper mode, menu transparency now follows the `uc.flex.browser-wallpaper-transparency-level` setting, keeping it consistent with the wallpaper's transparency level.
+* Added icons to three previously unthemed items in the App Menu and context menus.
+* Fixed a styling issue with the address bar caused by a selector change in Firefox Nightly v143 ([Bug 1980372](https://bugzilla.mozilla.org/show_bug.cgi?id=1980372)).
+
+**🧊 v4.0.0 – Major Feature Update**
+* Added support for the **Mica visual effect** on Windows 11.
+  * To enable Mica, configure the following settings in `about:config`:
+    ```
+    widget.windows.mica = true
+    widget.windows.mica.popups = 2
+    widget.windows.mica.toplevel-backdrop = 2
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-mica-transparency-level = 2
+    ```
+  * Be sure to set the theme to `System theme — auto`; Mica won't take effect under other themes.
+  * **Requires restarting Firefox.**
+  * For details, see: [🧊 Visual Background & Mica Effects](https://github.com/yuuqilin/FlexFox#-visual-background--mica-effects)
+  * If the Mica background appears obstructed by inactive windows, you can use the shortcut <kbd>Win</kbd> + <kbd>Home</kbd> to minimize all other windows. For convenience, consider assigning this action to a mouse gesture or automation script.  
+
+  Displays the native Mica background effect. Web content transparency (as shown on YouTube) is achieved using the [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) extension.  
+  
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-mica.webp" alt="Example showing the native Mica background effect behind Firefox tabs and toolbars." width="96%" />
+
+* For systems that don't support Mica or prefer a fixed wallpaper, FlexFox now supports **custom background wallpapers** for the browser.
+  * Enable it via the following settings in `about:config`:
+    ```
+    uc.flex.browser-wallpaper-enabled = true
+    uc.flex.browser-wallpaper-index = 1
+    uc.flex.browser-wallpaper-acrylic-disabled = false
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-wallpaper-transparency-level = 2
+    uc.flex.browser-wallpaper-contrast-level = 2
+    ```
+  * **Requires restarting Firefox.**
+  * Supports up to 9 images named `main-image-1.jpg` to `main-image-9.jpg`, placed in `../icons/wallpaper/`.
+  * Wallpapers use an **Acrylic blur effect** by default. While not identical to native Mica, it offers a similar visual style.
+  * Enabling the **custom background wallpapers** feature overrides the native Mica background. If both Mica and wallpaper are enabled, the wallpaper will be shown.  
+
+  Shows the custom background wallpaper feature with Acrylic blur enabled. Compared to native Mica, the blur, tone, and texture are distinct.  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-acrylic.webp" alt="Example showing a custom wallpaper with Acrylic blur, mimicking the Mica look without relying on Windows support." width="96%" />
+
+  A custom wallpaper with Acrylic blur disabled. The wallpaper appears sharp and clear; use the transparency level setting to maintain text readability.  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/churning-in-the-chukchi-sea-no-acrylic.webp" alt="Example showing a custom wallpaper with Acrylic blur disabled, revealing the wallpaper in full clarity." width="96%" />
+
+* Sample wallpaper sources and credits:
+  * [a blue and purple background with wavy shapes (Unsplash)](https://unsplash.com/photos/a-blue-and-purple-background-with-wavy-shapes-1hg6NpO0kIk) – Provided as one of the built-in background options in Firefox's new tab customization.
+  * [Seashore Waves (Unsplash)](https://unsplash.com/photos/seashore-DA_tplYgTow) – Provided as one of the built-in background options in Firefox's new tab customization.
+  * [Churning in the Chukchi Sea (NASA)](https://www.visibleearth.nasa.gov/images/92412/churning-in-the-chukchi-sea/92412t) ([Download](https://www.bing.com/th/id/OBTQ.BTF2993094BEFFA1DE53FBFEA6FF54B81C71E858DDE1458F62454AF39BE5112D33?qlt=100&w=3840&h=2160&rs=1&c=4))
+
+* To display Mica or wallpaper backgrounds behind Sidebery and web content, `browser.tabs.allow_transparent_browser` must be enabled.
+  * Web content transparency requires the [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) extension.
+  * If some pages become unreadable due to full transparency, pairing it with [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) is recommended.
+
+* New option: `uc.flex.sidebery-apply-expand-speed-to-toolbars`
+  * Applies the expand/collapse animation speed used by Sidebery and native vertical tabs to the navigation bar and bookmarks toolbar, unifying all animation speeds.
+  * Once unified, you can use `uc.flex.sidebery-fast-hover-expand` or `uc.flex.sidebery-slow-hover-expand` to adjust the animation speed of the navigation bar and bookmarks toolbar.
+  * When Mica or custom wallpaper is enabled, FlexFox will automatically unify animation speeds internally, so manual adjustment of this option is not needed in those cases.
+
+<a href="#updates-top-4.0">🔝 Back to top of this section</a>
+</details>
+
 <a id="updates-top-3.8"></a>
 <details>
 <summary>📦 <b>Updates in v3.8.x</b></summary>

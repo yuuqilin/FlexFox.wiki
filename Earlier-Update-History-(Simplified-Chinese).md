@@ -3,6 +3,188 @@
 本页面汇总了 FlexFox 较早版本的更新记录。  
 关于最新版本的更新内容，请参见主仓库的 README。
 
+<a id="updates-top-4.0"></a>
+<details>
+<summary>📦 <b>v4.x.x 更新记录</b></summary>
+
+**v4.5.1**
+* 修复了 Firefox v142 的一个回归问题。当启用「定制侧栏」 → 「悬停时展开侧栏」时，原生垂直标签页会不断展开和收起。 [Bug 1957008](https://bugzilla.mozilla.org/show_bug.cgi?id=1957008)  
+  （提示：启用该选项会关闭 FlexFox 的优化，不推荐日常使用时开启。）
+* 修正了查找栏在不同文字缩放设置下的宽度异常问题。
+* 新增变量，可用于自定义固定标签页与活动标签页的背景色和边框颜色：
+  * **原生垂直标签页**：请添加到 `components\uc-user-settings.css`。
+    ```css
+    /* 固定标签页的边框颜色 */
+    --uc-vt-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* 未加载的固定标签页的边框颜色 */
+    --uc-vt-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* 活动标签页的背景颜色 */
+    --uc-vt-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* 活动标签页的内边框阴影（轮廓） */
+    --uc-vt-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* 活动标签页下方的投影 */
+    --uc-vt-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+  * **Sidebery**：请添加到 `content\uc-custom-content.css`。
+    ```css
+    /* 固定标签页的边框颜色 */
+    --uc-sb-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* 未加载的固定标签页的边框颜色 */
+    --uc-sb-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* 活动标签页的背景颜色 */
+    --uc-sb-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* 活动标签页的内边框阴影（轮廓） */
+    --uc-sb-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* 活动标签页下方的投影 */
+    --uc-sb-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+* 调整了未加载标签页的样式，使其与 Sidebery 的表现一致。
+  * Firefox 内置了两个相关配置：
+    * `browser.tabs.fadeOutExplicitlyUnloadedTabs` —— 控制已卸载的标签页（默认开启）
+    * `browser.tabs.fadeOutUnloadedTabs` —— 控制启动时待恢复的标签页（默认关闭）
+  * 默认情况下，Firefox 会将未加载标签页的图标转为灰度并淡出，但标签标题保持不变。
+  * FlexFox 将其调整为 Sidebery 的方式，图标保持彩色，标签文字和图标同时淡出，整体更统一，也更易识别。
+  * 如果需要完全与 Sidebery 一致的效果，请开启这两个配置；若不需要，只需保持关闭即可。
+
+**v4.5.0**
+* 重写了 Sidebery 展开/折叠动画，去除抖动，使过渡更顺滑。
+* Sidebery 与侧栏按钮居中对齐。
+* 优化原生垂直标签页外观：
+  * 与 Sidebery 风格统一，切换更自然。
+  * 标签组标题背景色调柔和，减少干扰。
+  * 声音播放图标与网站图标合并，节省空间。
+  * 当前标签页高亮更加明显，便于快速定位。
+  * 固定标签页由背景高亮改为细致外框，避免视觉混乱。
+* 重构固定标签页面板：
+  * 新增 `uc.flex.max-visible-horizontal-pinned-tabs`，用于设置每行可显示的固定标签页数量（2–5，默认值 5）。
+  * 适用于 Sidebery 和原生垂直标签页。
+  * `uc.flex.max-visible-vertical-pinned-tabs` 新增 `0` 值（不限数量），面板可随标签数自动延长。
+* 优化固定标签页与普通标签页之间的分隔线：
+  * 需通过 `uc.flex.show-pin-tabs-separator-in-expanded-state` 选项启用（默认关闭）。
+  * 分隔线缩短并置于中间，减少视觉干扰。
+  * 仅在悬停时才会展开为完整长度，保留高度调整功能，同时不影响日常操作。
+* 优化书签星号在悬停和编辑时的逻辑显示，更符合操作直觉。
+* 修复当浏览器和网页使用不同明暗主题时，圆角处背景溢出的显示问题。
+* 修复 Nightly v144 中导致侧栏工具无法展开的问题。 [Bug 1972629](https://bugzilla.mozilla.org/show_bug.cgi?id=1972629)  
+  <p>
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-resize.webp"
+         alt="新的原生垂直标签页设计，分隔线处于悬停状态，可拖动调整面板高度"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-collapsed.webp"
+         alt="新的原生垂直标签页设计，折叠状态下的分隔线外观"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-expanded.webp"
+         alt="新的原生垂直标签页设计，展开状态下的分隔线外观"
+         height="510" hspace=15 />
+  </p>
+
+**v4.0.5**
+* 支持了 v142 新增的折叠标签组溢出计数器。 [Bug 1949401](https://bugzilla.mozilla.org/show_bug.cgi?id=1949401)
+* 调整了标签组的样式，包括尺寸和对齐方式。
+* 统一了原生垂直标签页和 Sidebery 的展开宽度，现在二者使用相同的展开宽度。可通过 `uc.flex.increase-sidebery-expanded-width` 选项加宽原生垂直标签页的展开宽度。
+* 修复了鼠标悬停在原生垂直标签页时，固定标签宽度过早改变的问题。
+* 修复了 v4.0.4 中内置页面半透明效果的显示异常。
+* 为 PDF 查看器窗口和菜单添加了半透明背景支持，在启用 Mica 或自定义壁纸并打开 `browser.tabs.allow_transparent_browser` 选项时生效。
+* 修复了在不同显示缩放比例下菜单图标位置偏移的问题。
+* 修复了在不同显示缩放比例下原生垂直标签页未能正确居中的问题。
+
+**v4.0.4**
+* 修复了 Nightly v143 的变更导致内置页面半透明背景失效的问题。 [Bug 1980414](https://bugzilla.mozilla.org/show_bug.cgi?id=1980414)
+* 修复了 v141 的变更导致主题背景图在书签工具栏和导航栏之间错位，出现明显断裂的问题。 [Bug 1971941](https://bugzilla.mozilla.org/show_bug.cgi?id=1971941)
+* 修复了原生垂直标签页在折叠状态时标签高亮未居中的问题。#17
+* 调整了地址栏聚焦时的内凹阴影效果。#17
+* 新增以下变量，可自定义 macOS 风格窗口控制按钮的颜色。#17
+
+  ```css
+    --uc-osx-ctrls-close-fill
+    --uc-osx-ctrls-maximize-fill
+    --uc-osx-ctrls-minimize-fill
+    --uc-osx-ctrls-close-stroke
+    --uc-osx-ctrls-maximize-stroke
+    --uc-osx-ctrls-maximize-restore-stroke
+    --uc-osx-ctrls-minimize-stroke
+  ```
+
+**v4.0.3**
+* 修复了 Nightly v143 引起的布局问题，包括启用菜单栏时主题背景图错位，以及启用 `uc.flex.disable-bookmarks-autohide` 后侧边栏条纹位置错误的问题。[Bug 1979014](https://bugzilla.mozilla.org/show_bug.cgi?id=1979014)
+* 修复了 Firefox 141 Beta 2 的变动导致水平标签页模式下侧边栏条纹颜色消失的问题。[Bug 1973777](https://bugzilla.mozilla.org/show_bug.cgi?id=1973777)
+
+**v4.0.2**
+* 修复了 Nightly v143 的变动导致书签子文件夹的彩色图标无法正常显示的问题。[Bug 1979338](https://bugzilla.mozilla.org/show_bug.cgi?id=1979338)
+* 修复了 Nightly v143 的变动导致垂直标签页在折叠状态下底部分隔线丢失的问题。[Bug 1977243](https://bugzilla.mozilla.org/show_bug.cgi?id=1977243)
+* 修复了 Nightly v143 的变动引起的垂直标签页在折叠状态下显示错位的问题（标签页和图标未能居中，整体偏向左侧）。[Bug 1936927](https://bugzilla.mozilla.org/show_bug.cgi?id=1936927)
+
+**v4.0.1**
+* 使用 Mica 背景或自定义壁纸，并启用 `browser.tabs.allow_transparent_browser` 选项时：
+  * 为“设置”、“附加组件管理器”和“新标签页”等内建页面添加了半透明背景。  
+
+    <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/translucent-about-preferences.webp" alt="“设置”页面（`about:preferences`）应用了半透明背景效果" width="96%" />
+
+  * 启用了地址栏下拉菜单和查找栏的背景模糊效果。
+  * 在自定义壁纸模式下，下拉菜单在整个区域（包括导航栏上方）都能正确显示模糊效果。
+* 自定义壁纸模式下，菜单的透明度现在会根据 `uc.flex.browser-wallpaper-transparency-level` 的设置进行变化，与壁纸保持一致的透明效果。
+* 为应用菜单和右键菜单中原本缺少图标的3个项目补充了图标。
+* 修复 Firefox Nightly v143 中由于选择器变更导致地址栏样式失效的问题（[Bug 1980372](https://bugzilla.mozilla.org/show_bug.cgi?id=1980372)）。
+
+**🧊 v4.0.0 – 主要功能更新**
+* 支持 Windows 11 的 **Mica 背景效果**。
+  * 要启用 Mica，必须在 `about:config` 中设置以下项目：
+    ```
+    widget.windows.mica = true
+    widget.windows.mica.popups = 2
+    widget.windows.mica.toplevel-backdrop = 2
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-mica-transparency-level = 2
+    ```
+  * 请将主题设置为 `系统主题 — 自动`，否则 Mica 效果将无法生效。
+  * **需要重启 Firefox 浏览器。**
+  * 详细说明请参考：[🧊 Visual Background & Mica Effects](https://github.com/yuuqilin/FlexFox#-visual-background--mica-effects)
+  * 若背景被其他窗口遮挡，可使用快捷键 <kbd>Win</kbd> + <kbd>Home</kbd> 最小化所有非活动窗口，也可以设置为鼠标手势或使用脚本自动执行。  
+
+  使用原生 Mica 背景的效果展示。（YouTube 网页内容的透明效果是通过搭配 [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) 扩展实现的） 
+  
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-mica.webp" alt="示例展示了 Firefox 标签页和工具栏背后的 Mica 背景效果。" width="96%" />
+
+* 若系统不支持 Mica，或希望使用不受窗口遮挡影响的固定壁纸，可以启用 FlexFox 提供的 **自定义浏览器壁纸** 功能。
+  * 在 `about:config` 中启用以下选项：
+    ```
+    uc.flex.browser-wallpaper-enabled = true
+    uc.flex.browser-wallpaper-index = 1
+    uc.flex.browser-wallpaper-acrylic-disabled = false
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-wallpaper-transparency-level = 2
+    uc.flex.browser-wallpaper-contrast-level = 2
+    ```
+  * **需要重启 Firefox 浏览器。**
+  * 壁纸文件需命名为 `main-image-1.jpg` 至 `main-image-9.jpg`，存放于 `../icons/wallpaper/` 文件夹中。
+  * 默认启用 **Acrylic 模糊效果**，外观类似原生 Mica，但并非完全相同。
+  * 启用 **自定义浏览器壁纸** 功能后将覆盖系统原生的 Mica 背景。如果同时启用 Mica 和壁纸，显示的是壁纸。  
+
+  启用自定义壁纸后可见，与原生 Mica 相比，模糊程度、色调和背景材质都有所不同。  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-acrylic.webp" alt="示例展示了启用 Acrylic 模糊效果的自定义壁纸，模拟了 Mica 效果的视觉风格。" width="96%" />
+
+  关闭自定义壁纸的 Acrylic 模糊效果后，背景图会变得非常清晰。可通过调整遮罩透明度来平衡网页文字的可读性。  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/churning-in-the-chukchi-sea-no-acrylic.webp" alt="启用自定义壁纸但关闭 Acrylic 模糊效果的示例，壁纸清晰可见。" width="96%" />
+
+* 示例壁纸的来源与鸣谢：
+  * [a blue and purple background with wavy shapes (Unsplash)](https://unsplash.com/photos/a-blue-and-purple-background-with-wavy-shapes-1hg6NpO0kIk) – 作为 Firefox 新标签页自定义功能中的内建背景之一提供。
+  * [Seashore Waves (Unsplash)](https://unsplash.com/photos/seashore-DA_tplYgTow) – 作为 Firefox 新标签页自定义功能中的内建背景之一提供。
+  * [Churning in the Chukchi Sea (NASA)](https://www.visibleearth.nasa.gov/images/92412/churning-in-the-chukchi-sea/92412t) ([下载](https://www.bing.com/th/id/OBTQ.BTF2993094BEFFA1DE53FBFEA6FF54B81C71E858DDE1458F62454AF39BE5112D33?qlt=100&w=3840&h=2160&rs=1&c=4))
+
+* 要让 Sidebery 和网页内容显示 Mica 背景或壁纸，需要启用 `browser.tabs.allow_transparent_browser`。
+  * 页面透明效果需安装 [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) 扩展。
+  * 若部分页面显示为全透明导致难以阅读，建议搭配 [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) 使用。
+
+* 新增选项：`uc.flex.sidebery-apply-expand-speed-to-toolbars`
+  * 启用后，会将 Sidebery 与原生垂直标签页使用的展开/折叠动画速度应用到导航栏和书签工具栏，统一所有动画速度。
+  * 动画速度统一后，也可以使用 `uc.flex.sidebery-fast-hover-expand` 或 `uc.flex.sidebery-slow-hover-expand` 来调整导航栏和书签工具栏的动画速度。
+  * 启用 Mica 或自定义壁纸时，FlexFox 会在内部自动统一动画速度，此时无需手动设置这个选项。
+
+<a href="#updates-top-4.0">🔝 返回本段顶部</a>
+</details>
+
 <a id="updates-top-3.8"></a>
 <details>
 <summary>📦 <b>v3.8.x 更新记录</b></summary>

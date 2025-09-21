@@ -3,6 +3,188 @@
 このページには、FlexFox の過去バージョンに関する更新履歴がまとめられています。  
 最新の変更については、README をご確認ください。
 
+<a id="updates-top-4.0"></a>
+<details>
+<summary>📦 <b>v4.x.xの更新</b></summary>
+
+**v4.5.1**
+* Firefox v142 で発生したリグレッションを修正。「サイドバーのカスタマイズ」 → 「カーソルを合わせた時にサイドバーを展開する」を有効にすると、ネイティブ垂直タブが繰り返し展開／折りたたみされる問題が解消されました。 [Bug 1957008](https://bugzilla.mozilla.org/show_bug.cgi?id=1957008)  
+  （注意: このオプションを有効にすると FlexFox の最適化が無効化されるため、通常利用では推奨されません。）
+* 検索バーの幅を修正。文字サイズの拡大・縮小設定によって幅が長すぎたり短すぎたりする問題を解消しました。
+* ピン留めされたタブとアクティブなタブの背景色や枠線色をカスタマイズできる変数を追加しました:
+  * **ネイティブ垂直タブ** 用: `components\uc-user-settings.css` に追加してください。
+    ```css
+    /* ピン留めされたタブの枠線色 */
+    --uc-vt-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* 読み込まれていないピン留めタブの枠線色 */
+    --uc-vt-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* アクティブなタブの背景色 */
+    --uc-vt-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* アクティブなタブの内側の枠線シャドウ（アウトライン） */
+    --uc-vt-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* アクティブなタブの下に表示されるドロップシャドウ */
+    --uc-vt-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+  * **Sidebery** 用: `content\uc-custom-content.css` に追加してください。
+    ```css
+    /* ピン留めされたタブの枠線色 */
+    --uc-sb-pinned-tab-border-color: light-dark(rgba(0, 0, 0, 0.22), rgba(172, 112, 255, 0.7));
+    /* 読み込まれていないピン留めタブの枠線色 */
+    --uc-sb-pinned-tab-unloaded-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(172, 112, 255, 0.28));
+    /* アクティブなタブの背景色 */
+    --uc-sb-active-tab-bgcolor: light-dark(#ea4c895e, #9651ff80);
+    /* アクティブなタブの内側の枠線シャドウ（アウトライン） */
+    --uc-sb-active-tab-border-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.467));
+    /* アクティブなタブの下に表示されるドロップシャドウ */
+    --uc-sb-active-tab-drop-shadow: 0 1px 3px -1px light-dark(rgba(0, 0, 0, 0.196), rgba(0, 0, 0, 0.212));
+    ```
+* 未読み込みのタブの見た目を Sidebery と同じ挙動に変更しました:
+  * Firefox には未読み込みタブの表示を制御する 2 つの設定があります:
+    * `browser.tabs.fadeOutExplicitlyUnloadedTabs` — 破棄されたタブを制御（既定: 有効）
+    * `browser.tabs.fadeOutUnloadedTabs` — 起動時に復元される保留中のタブを制御（既定: 無効）
+  * Firefox の既定動作では、未読み込みタブのアイコンはグレースケール化されフェードアウトしますが、ラベル文字列はそのまま表示されます。
+  * FlexFox では Sidebery と同じ挙動に変更しました。アイコンはカラーのままラベルと同時にフェードアウトし、より統一感があり見やすい表示になります。
+  * Sidebery と同じ効果を得たい場合は、上記 2 つの設定を有効にしてください。利用したくない場合は無効のままで構いません。
+
+**v4.5.0**
+* Sidebery の展開／折りたたみアニメーションを再構築し、より滑らかで自然な動きに改善しました。
+* Sidebery をサイドバーのボタンと中央揃えで整列しました。
+* ネイティブ垂直タブの外観を最適化しました：
+  * Sidebery と統一感のあるデザインになり、切り替えがスムーズになりました。
+  * タブグループラベルの背景色を柔らかくし、閲覧中の視認性を向上させました。
+  * 音声再生アイコンをサイトアイコンと重ねて省スペース化しました。
+  * アクティブなタブが一目で分かるように強調表示を改善しました。
+  * ピン留めタブを背景色の強調から控えめな枠線表示に変更しました。
+* ピン留めタブパネルを再構築しました：
+  * `uc.flex.max-visible-horizontal-pinned-tabs` を追加。1 行に表示するピン留めタブの数を 2～5 で設定できます（既定値 5）。
+  * Sidebery とネイティブ垂直タブの両方に対応しています。
+  * `uc.flex.max-visible-vertical-pinned-tabs` は `0`（制限なし）も設定可能になり、タブ数に応じて自動的に拡張されます。
+* ピン留めタブと通常タブの間にある仕切り線を改善しました：
+  * `uc.flex.show-pin-tabs-separator-in-expanded-state` で有効化できます（デフォルトでは無効）。
+  * 長さを短くして中央に配置し、視覚的な干渉を抑えました。
+  * ホバー時のみ全体に展開されるようになり、高さ調整は可能なまま、通常のタブ操作を妨げません。
+* ブックマークスターのホバーや編集時の表示を直感的な動作に合わせて改善しました。
+* ブラウザーのテーマとウェブサイトの配色が異なる場合に発生していた角丸部分の背景のはみ出しを修正しました。
+* Nightly v144 の変更によりサイドバーのツールが展開できなかった問題を修正しました。 [Bug 1972629](https://bugzilla.mozilla.org/show_bug.cgi?id=1972629)  
+  <p>
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-resize.webp"
+         alt="新しいネイティブ垂直タブの仕切り線（ホバー時／リサイズ可能状態）"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-collapsed.webp"
+         alt="新しいネイティブ垂直タブの仕切り線（パネル折りたたみ時）"
+         height="510" hspace=15 />
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/new-vt-splitter-expanded.webp"
+         alt="新しいネイティブ垂直タブの仕切り線（パネル展開時）"
+         height="510" hspace=15 />
+  </p>
+
+**v4.0.5**
+* v142で追加された折りたたみタブグループのオーバーフローカウンターに対応しました。 [Bug 1949401](https://bugzilla.mozilla.org/show_bug.cgi?id=1949401)
+* タブグループのデザインを調整し、サイズや配置を改善しました。
+* ネイティブ垂直タブとSideberyの展開幅を統一しました。両者は同じ幅になり、`uc.flex.increase-sidebery-expanded-width` オプションを使うことでネイティブ垂直タブの展開幅をさらに広げることができます。
+* ネイティブ垂直タブにカーソルを合わせた際、ピン留めタブの幅が早く変わってしまう問題を修正しました。
+* v4.0.4で導入された組み込みページの半透明効果における表示不具合を修正しました。
+* PDFビューアウィンドウとメニューに半透明背景のサポートを追加しました。Micaやカスタム壁紙が有効で、`browser.tabs.allow_transparent_browser` を使用している場合に適用されます。
+* 表示スケーリングを変更した際にメニューアイコンがずれて表示される問題を修正しました。
+* 表示スケーリングを変更した際にネイティブ垂直タブが中央に配置されない問題を修正しました。
+
+**v4.0.4**
+* Nightly v143 の変更により、組み込みページの半透明背景が表示されなくなっていた問題を修正しました。 [Bug 1980414](https://bugzilla.mozilla.org/show_bug.cgi?id=1980414)
+* v141 の変更により、テーマの背景画像がブックマークツールバーとナビゲーションバーの間でずれて、画像が途切れて見える問題を修正しました。 [Bug 1971941](https://bugzilla.mozilla.org/show_bug.cgi?id=1971941)
+* ネイティブ垂直タブが折りたたみ状態のときに、タブのハイライトが中央に配置されない問題を修正しました。 #17
+* アドレスバーにフォーカスしたときの内側の陰影効果を調整しました。 #17
+* macOS 風ウィンドウ操作ボタンの色をカスタマイズできる変数を追加しました。 #17
+
+  ```css
+    --uc-osx-ctrls-close-fill
+    --uc-osx-ctrls-maximize-fill
+    --uc-osx-ctrls-minimize-fill
+    --uc-osx-ctrls-close-stroke
+    --uc-osx-ctrls-maximize-stroke
+    --uc-osx-ctrls-maximize-restore-stroke
+    --uc-osx-ctrls-minimize-stroke
+  ```
+
+**v4.0.3**
+* Nightly v143 の変更によって発生していたレイアウトの不具合を修正しました。メニューバー有効時の背景画像のズレ、および `uc.flex.disable-bookmarks-autohide` を有効にした際のサイドバーのストライプの位置ズレが含まれます。[Bug 1979014](https://bugzilla.mozilla.org/show_bug.cgi?id=1979014)
+* Firefox 141 Beta 2 の変更により水平タブモードで消えていたサイドバーのストライプ色を復元しました。[Bug 1973777](https://bugzilla.mozilla.org/show_bug.cgi?id=1973777)
+
+**v4.0.2**
+* Nightly v143 の仕様変更により、ブックマークのサブフォルダーに設定したカラーアイコンが表示されなくなっていた問題を修正しました。[Bug 1979338](https://bugzilla.mozilla.org/show_bug.cgi?id=1979338)
+* Nightly v143 の変更によって非表示になっていた、折りたたみ状態の垂直タブ下部のセパレーターを復元しました。[Bug 1977243](https://bugzilla.mozilla.org/show_bug.cgi?id=1977243)
+* Nightly v143 の変更により発生していた、折りたたみ状態の垂直タブの表示位置ズレを修正しました（タブやアイコンが中央から左にずれて表示されていた問題）。[Bug 1936927](https://bugzilla.mozilla.org/show_bug.cgi?id=1936927)
+
+**v4.0.1**
+* `browser.tabs.allow_transparent_browser` を有効にした状態で Mica バックドロップまたはカスタム壁紙を使用している場合：
+  * 「設定」「アドオンマネージャー」「新しいタブ」などの組み込みページに半透明の背景を追加。  
+
+    <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/translucent-about-preferences.webp" alt="「設定」ページ（`about:preferences`）に適用された半透明の背景効果" width="96%" />
+
+  * アドレスバーのドロップダウンと検索バーに背景のぼかし効果を追加。
+  * カスタム壁紙モードでは、ドロップダウン全体にぼかしが適用され、ナビゲーションバーの上にも効果が反映されます。
+* カスタム壁紙モード時のメニューの透明度が `uc.flex.browser-wallpaper-transparency-level` の設定値に従うようになり、壁紙の透明度と一致するようになりました。
+* アプリメニューおよびコンテキストメニューで、これまでアイコンがなかった3項目にアイコンを追加。
+* Firefox Nightly v143 の仕様変更により、アドレスバーのスタイルが適用されなくなっていた問題を修正（[Bug 1980372](https://bugzilla.mozilla.org/show_bug.cgi?id=1980372)）。
+
+**🧊 v4.0.0 – 主な機能アップデート**
+* Windows 11 の **Mica 背景効果** に対応しました。
+  * 有効にするには、`about:config` に以下の設定を追加してください：
+    ```
+    widget.windows.mica = true
+    widget.windows.mica.popups = 2
+    widget.windows.mica.toplevel-backdrop = 2
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-mica-transparency-level = 2
+    ```
+  * テーマは `システムテーマ — 自動` に設定しておく必要があります。他のテーマでは Mica は反映されません。
+  * **Firefoxの再起動が必要です。**
+  * 詳細設定はこちらをご覧ください: [🧊 Visual Background & Mica Effects](https://github.com/yuuqilin/FlexFox#-visual-background--mica-effects)
+  * 背景が他のウィンドウに隠れて見えない場合は、<kbd>Win</kbd> + <kbd>Home</kbd> キーで他のウィンドウをすべて最小化できます。マウスジェスチャーや自動化スクリプトでの操作も可能です。  
+
+  ネイティブの Mica 背景効果を表示した例です。YouTube のようなウェブページの透明効果には [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) 拡張機能を使用しています。  
+  
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-mica.webp" alt="Firefox のツールバーやタブの後ろに Mica 背景効果が表示されている例。" width="96%" />
+
+* Mica が使用できない場合や、固定された壁紙を表示したい場合には、**カスタム背景壁紙**機能を利用できます。
+  * `about:config` に以下の設定を追加して有効にします：
+    ```
+    uc.flex.browser-wallpaper-enabled = true
+    uc.flex.browser-wallpaper-index = 1
+    uc.flex.browser-wallpaper-acrylic-disabled = false
+    browser.tabs.allow_transparent_browser = true
+    uc.flex.browser-wallpaper-transparency-level = 2
+    uc.flex.browser-wallpaper-contrast-level = 2
+    ```
+  * **Firefoxの再起動が必要です。**
+  * `../icons/wallpaper/` フォルダに `main-image-1.jpg` ～ `main-image-9.jpg` を保存すると、最大9枚の画像を切り替えて使用できます。
+  * デフォルトで **Acrylic ぼかし効果** が適用され、Mica に似た外観になります（完全に同じではありません）。
+  * **カスタム背景壁紙**機能を有効にすると、Mica の背景が上書きされます。Mica と壁紙を同時に有効にした場合は、壁紙が表示されます。  
+
+  Acrylic ぼかしを有効にしたカスタム背景壁紙の例です。ネイティブの Mica と比べて、ぼかしの強さや色調、質感が異なります。  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/seashore-acrylic.webp" alt="Acrylic ぼかしが適用されたカスタム壁紙の例。Mica 効果に似た見た目です。" width="96%" />
+
+  Acrylic ぼかしを無効にしたカスタム壁紙の例です。背景がくっきり表示されるため、透明度の設定で文字の読みやすさを調整できます。  
+
+  <img src="https://raw.githubusercontent.com/yuuqilin/media-assets/refs/heads/FlexFox/assets/churning-in-the-chukchi-sea-no-acrylic.webp" alt="Acrylic ぼかしを無効にしたカスタム壁紙の例。背景画像がくっきり表示されます。" width="96%" />
+
+* サンプル壁紙の出典とクレジット：
+  * [a blue and purple background with wavy shapes (Unsplash)](https://unsplash.com/photos/a-blue-and-purple-background-with-wavy-shapes-1hg6NpO0kIk) – Firefox の新しいタブのカスタマイズ機能に組み込まれている背景のひとつです。
+  * [Seashore Waves (Unsplash)](https://unsplash.com/photos/seashore-DA_tplYgTow) – Firefox の新しいタブのカスタマイズ機能に組み込まれている背景のひとつです。
+  * [Churning in the Chukchi Sea (NASA)](https://www.visibleearth.nasa.gov/images/92412/churning-in-the-chukchi-sea/92412t) ([ダウンロード](https://www.bing.com/th/id/OBTQ.BTF2993094BEFFA1DE53FBFEA6FF54B81C71E858DDE1458F62454AF39BE5112D33?qlt=100&w=3840&h=2160&rs=1&c=4))
+
+* Sidebery やウェブページに Mica や壁紙の背景を表示するには、`browser.tabs.allow_transparent_browser` を有効にしてください。
+  * ページの透明化には [Transparent Zen](https://addons.mozilla.org/firefox/addon/transparent-zen/) 拡張機能が必要です。
+  * 背景が透けて読みにくくなる場合は [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) との併用がおすすめです。
+
+* 新オプション：`uc.flex.sidebery-apply-expand-speed-to-toolbars`
+  * Sidebery とネイティブの垂直タブで使われている開閉アニメーションの速度を、ナビゲーションバーとブックマークツールバーにも適用し、すべてのアニメーション速度を統一します。
+  * 統一後は、`uc.flex.sidebery-fast-hover-expand` または `uc.flex.sidebery-slow-hover-expand` を使って、ナビゲーションバーやブックマークツールバーの速度も調整できます。
+  * Mica やカスタム壁紙を有効にすると、FlexFox が内部的にアニメーション速度を自動で統一するため、その場合はこのオプションを手動で設定する必要はありません。
+
+<a href="#updates-top-4.0">🔝 セクションの先頭へ戻る</a>
+</details>
+
 <a id="updates-top-3.8"></a>
 <details>
 <summary>📦 <b>v3.8.xの更新</b></summary>
