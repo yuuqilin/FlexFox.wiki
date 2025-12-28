@@ -3,9 +3,106 @@
 This page contains update logs from earlier versions of FlexFox.  
 For the latest changes, see the main README.
 
-<a id="updates-top-5.0"></a>
+<a id="updates-top-5.7"></a>
 <details>
-<summary>📦 <b>Updates in v5.x.x</b></summary>
+<summary>📦 <b>Updates in v5.7.x</b></summary>
+
+**v5.7.5**
+* Fixed an issue where the expand and collapse animations for tab groups stopped working when `uc.flex.disable-sidebery-autohide` or `Lock Sidebery` was enabled.
+* Fixed the misalignment of the expand/collapse indicator when tab group labels were centered and the label field was left empty.
+* Adjusted the spacing for Sidebery's navigation bar and pinned tab panels. Added layout support for the Sidebery Search Bar along with a new expand and collapse animation.
+
+**v5.7.4**
+* Fixed a regression introduced in v5.7.3 where Tab Split View caused background overflow inside tab groups.
+
+**v5.7.3**
+* Fixed a regression introduced in v5.7.1 that caused Tab Split View to be displayed with an incorrect height.
+* Added expand and collapse animations for Tab Split View inside tab groups. The animations are enabled when `uc.flex.style-tab-group` is set to `2` or `4`.
+
+**v5.7.2**
+* Fixed a regression introduced in v5.7.1 where tabs inside tab groups were displayed with an incorrect height.
+
+**v5.7.1**
+* Fixed a regression introduced in v5.5.4. When the tab-group expand and collapse animation was disabled, collapsing a tab group left extra vertical space below it. This caused inconsistent spacing between tabs and tab groups.
+* Improved the expand and collapse animation for tab groups to provide a smoother visual transition.
+
+**v5.7.0**
+
+**New**
+
+* Added `uc.flex.style-web-content-outline` to control the outline of the web content area (`0`–`2`):
+  * `0` = No outline (default)
+  * `1` = Shows a highlighted outline only on the focused web content panel in Tab Split View
+  * `2` = Shows an outline on all web content panels
+
+**Changes**
+
+* Updated `uc.flex.revert-to-original-flat-corner-style` from a boolean to a numeric option (`0`–`3`) and expanded its behavior:
+  * Firefox v145 changed the default corner radius from 4px to 8px. This option lets users restore older radii.
+  * Users upgrading from older versions should delete the previous option and recreate it as a numeric entry.
+  * `0` = FlexFox rounded style for the URL Bar and Search Bar (9999px, default)
+  * `1` = Firefox v145+ rounded style for all elements (8px)
+  * `2` = Pre-v145 square style for all elements (4px)
+  * `3` = FlexFox rounded style for the URL Bar and Search Bar while other elements use the pre-v145 square style
+* Extended `uc.flex.style-urlbar` from `1`–`4` to `0`–`4`:
+  * `0` = Same layout as style `1` but the icons inside the URL bar never auto-hide.
+* Extended `uc.flex.max-visible-horizontal-pinned-tabs` from `1`–`5` to `0`–`5`:
+  * `0` disables automatic collapsing of pinned tabs in horizontal tab mode.
+
+**Compatibility**
+
+* Added support for Firefox v146 “Tab Split View” in horizontal tab mode.
+  FlexFox now supports Tab Split View in both vertical and horizontal tab layouts.
+
+**Fixes**
+
+* Fixed a v5.0.2 regression that caused missing top-left rounding and color overflow when `uc.flex.enable-rounded-web-content` was disabled.
+* Fixed rounding and color overflow issues introduced by Firefox Nightly v147.
+
+**Notes**
+
+* The option `uc.flex.enable-translucent-urlbar-popup-and-menus`, introduced in v5.6.2, allows the URL bar and menus to use a translucent background even when Mica or custom wallpapers are not enabled. The previous changelog did not mention that its transparency level can be adjusted with `uc.flex.browser-mica-transparency-level`, which works the same way as when Mica is active. The range is `0` to `4`, the default is `2`, and higher values produce a more transparent background.
+
+The video below demonstrates several v5.7.0 options, including the web content border effect, restoring the pre-v145 square UI, and adjusting the URL bar and menu transparency.
+
+https://github.com/user-attachments/assets/b9bfb50c-f7e2-45bc-8959-9f6ed51a6a87
+
+**v5.6.2**
+* Added `uc.flex.enable-translucent-urlbar-popup-and-menus`: enables a translucent and blurred background for the urlbar popup and various menus. FlexFox normally applies these effects only when Mica or a custom wallpaper is active, and this option allows you to use the translucent popup and menu background even without them. If Mica or a custom wallpaper is already enabled, you don't need this option.
+* Added support for v146's new feature “Preview Link”.
+* Added menu icons for the new context menu items “Search Image with Google Lens”, “Add Split View”, “Preview Link”, and “Add Note”.
+* Fixed broken support for “Tab Split View” in vertical tab mode caused by changes in v146. [Bug 1991763](https://bugzilla.mozilla.org/show_bug.cgi?id=1991763)
+  * Tab Split View is unavailable on v145. Starting with v146, it can be enabled by turning on the native preference `browser.tabs.splitView.enabled`.
+  * The feature is still under development. Its appearance differs between v146 and v147. FlexFox is optimized for v147. It works on v146, but the visuals may not be fully polished.
+* Fixed an issue caused by changes in v146 where a black line appeared at the bottom of the sidebar stripe when expanding the sidebar header in horizontal tab mode.
+* Fixed an issue where the shadow of Web Developer Tools would not display when `uc.flex.enable-rounded-web-content` is enabled on Nightly v147.
+
+The video below demonstrates the new features introduced in the v5.6.x series, including the new auto-hide mode for horizontal tabs, translucent backgrounds for the urlbar popup and menus, and the tab style of Tab Split View.
+
+https://github.com/user-attachments/assets/74a7ee92-cc47-4864-9fb2-eaf663f0a160
+
+**v5.6.1**
+* Fixed a regression in v5.6.0 where tabs lost their Mica background when the **Tab Group Preview Panel** was shown with Mica and Vertical Tabs enabled.
+* Added support for showing the **Tab Group Preview Panel** in `uc.flex.fully-hide-toolbox`, `Hide Topbar`, `Hide All`, and fullscreen modes.
+
+**v5.6.0**
+* Expanded the behavior of `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar`.
+  A new third mode is now available when this option is set to `3` in horizontal tab mode.
+  This mode uses the same layout as mode `2`, but hovering over the navigation bar will no longer reveal the tab bar. The tab bar only appears when the cursor reaches the very top edge of the screen. This avoids accidental tab bar activation when using the bookmarks toolbar or interacting with the navigation bar.
+  The trigger height can be customized with `--uc-tabstoolbar-hover-trigger-width`.
+* Added support for the new **Tab Group Preview Panel** introduced in Firefox v145 when using horizontal tabs.
+  The preview panel now works consistently in both vertical and horizontal tab modes, allowing tab selection and switching from within the panel.
+* The above improvements are based on work from [firefox-csshacks](https://github.com/MrOtherGuy/firefox-csshacks). Special thanks to **@MrOtherGuy** for the help.
+* Fixed an issue where notification banners in the navigation bar failed to keep the bookmarks toolbar visible when Mica or a custom wallpaper was enabled. This caused unnecessary clipping of the content area.
+* Fixed a regression in Firefox v146 that left a gap below Sidebery's New Tab Button.
+* Fixed a regression in Firefox v147 where rounded corners and shadows for the web content area stopped working. Related to [Bug 1941635](https://bugzilla.mozilla.org/show_bug.cgi?id=1941635).
+
+<a href="#updates-top-5.7">🔝 Back to top of this section</a>
+</details>
+
+<a id="updates-top-5.5"></a>
+<details>
+<summary>📦 <b>Updates in v5.5.x</b></summary>
 
 **v5.5.4**
 * Added support for the new **tab group preview panel** introduced in Firefox v145.
@@ -149,7 +246,7 @@ https://github.com/user-attachments/assets/76110885-18c4-4667-87b3-bb7f7764d452
 * Fixed fullscreen web content corner rounding not being removed correctly when UI theme and page theme were opposite.
 * Refactored Mica backdrop and custom wallpaper code, slightly improving performance (\~4%).
 
-<a href="#updates-top-5.0">🔝 Back to top of this section</a>
+<a href="#updates-top-5.5">🔝 Back to top of this section</a>
 </details>
 
 <a id="updates-top-4.0"></a>

@@ -3,9 +3,107 @@
 本页面汇总了 FlexFox 较早版本的更新记录。  
 关于最新版本的更新内容，请参见主仓库的 README。
 
-<a id="updates-top-5.0"></a>
+<a id="updates-top-5.7"></a>
 <details>
-<summary>📦 <b>v5.x.x 更新记录</b></summary>
+<summary>📦 <b>v5.7.x 更新记录</b></summary>
+
+**v5.7.5**
+* 修复启用 `uc.flex.disable-sidebery-autohide` 或 `Lock Sidebery` 时，标签组的展开 / 折叠动画失效的问题。
+* 修复将标签组标题设为居中且未输入文字时，展开 / 折叠指示器未能正确居中的问题。
+* 调整 Sidebery 导航栏和固定面板的布局间距，新增对 Sidebery 搜索栏的布局支持，并为搜索栏加入展开 / 折叠动画。
+
+**v5.7.4**
+修复了 v5.7.3 中标签组内“分屏视图”背景溢出的问题。
+
+**v5.7.3**
+* 修复了 v5.7.1 中出现的“分屏视图”高度显示不正确的问题。
+* 为标签组内的“分屏视图”添加了展开和折叠动画效果。动画在 `uc.flex.style-tab-group` 设置为 `2` 或 `4` 时启用。
+
+**v5.7.2**
+* 修复了 v5.7.1 中出现的标签组内标签高度显示异常的问题。
+
+**v5.7.1**
+* 修复了 v5.5.4 中出现的布局问题。当关闭标签组的展开/折叠动画时，折叠后的标签组下方会出现多余空白，导致标签组与标签页之间的间距不一致。
+* 优化标签组的展开和折叠动画，使过渡更加平滑自然。
+
+**v5.7.0**
+
+**新增**
+
+* 新增 `uc.flex.style-web-content-outline`，用于设置网页内容区域的边框（`0`–`2`）：
+  * `0` = 无边框（默认）
+  * `1` = 在 “分屏视图” 中，仅为当前聚焦的内容区域显示高亮边框
+  * `2` = 为所有内容区域显示淡色边框
+
+**变更**
+
+* `uc.flex.revert-to-original-flat-corner-style` 从布尔值改为数值（`0`–`3`）并扩展了作用范围：
+  * Firefox v145 将默认圆角从 4px 调整为 8px，此选项可用于恢复旧圆角。
+  * 旧版本用户请删除原有选项，并以数值类型重新建立。
+  * `0` = URL Bar 与 Search Bar 使用 FlexFox 的圆角（9999px，默认）
+  * `1` = 所有元素使用 v145+ 的 8px 圆角样式
+  * `2` = 所有元素使用 v145 之前的直角（4px）
+  * `3` = URL Bar 与 Search Bar 使用 FlexFox 的圆角，其余使用直角
+* 扩展 `uc.flex.style-urlbar` 的范围，由 `1`–`4` 改为 `0`–`4`：
+  * `0` = 布局与样式 `1` 相同，但 URL Bar 内的图标不会自动隐藏。
+* 扩展 `uc.flex.max-visible-horizontal-pinned-tabs` 的范围，由 `1`–`5` 改为 `0`–`5`：
+  * `0` 会停用水平标签模式的自动折叠功能。
+
+**兼容性**
+
+* 新增对 Firefox v146 “分屏视图” 的水平标签模式支持。
+  FlexFox 现在在垂直与水平标签模式下都完整支持分屏视图。
+
+**修复**
+
+* 修复 v5.0.2 回退导致在未启用 `uc.flex.enable-rounded-web-content` 时，左上角圆角消失及颜色溢出的问题。
+* 修复 Firefox Nightly v147 变更导致的圆角缺失与颜色溢出问题。
+
+**说明**
+
+* v5.6.2 新增的 `uc.flex.enable-translucent-urlbar-popup-and-menus` 可以在未启用 Mica 或自定义壁纸的情况下，让地址栏和菜单使用半透明背景。上一次的更新日志没有说明，这项半透明效果的透明度与启用 Mica 时相同，可以通过 `uc.flex.browser-mica-transparency-level` 调整，数值范围为 `0`–`4`，默认值为 `2`，数值越大背景越透明。
+
+下方视频展示了 v5.7.0 的几个选项，包括网页内容区域的边框效果、还原 v145 之前的直角 UI，以及调整地址栏和菜单的背景透明度。
+
+https://github.com/user-attachments/assets/b9bfb50c-f7e2-45bc-8959-9f6ed51a6a87
+
+**v5.6.2**
+* 新增选项 `uc.flex.enable-translucent-urlbar-popup-and-menus`：为地址栏的弹出面板和各类菜单启用半透明和模糊背景。FlexFox 默认只有在启用 Mica 或自定义壁纸时才会应用这些效果，而使用此选项后，即使没有启用 Mica 或壁纸，也能单独启用半透明的弹出面板和菜单。如果你已经启用了 Mica 或自定义壁纸，则无需再设置这个选项。
+* 添加对 v146 新功能「预览链接」的支持。
+* 为右键菜单的新项目「使用 Google Lens 搜图」、「添加分屏」、「预览链接」、「添加笔记」添加了菜单图标。
+* 修复 v146 的变更导致垂直标签页模式下「分屏视图」无法正常工作的问题。
+  * 「分屏视图」在 v145 中无法使用。从 v146 开始，可以通过开启原生设置 `browser.tabs.splitView.enabled` 来启用。
+  * 由于该功能仍在开发中，v146 与 v147 的界面外观有所不同。FlexFox 以 v147 为主要优化目标，在 v146 上也能使用，但外观可能不够完整。
+* 修复因 v146 的变更导致在水平标签页模式下展开侧栏表头时侧栏彩带底部出现黑线的问题。
+* 修复 Nightly v147 的变更导致在启用 `uc.flex.enable-rounded-web-content` 时开发者工具的阴影无法显示的问题。
+
+下方视频演示了 v5.6.x 系列新增的功能，包括水平标签页自动隐藏的新模式、地址栏弹出面板和菜单的半透明效果，以及 Tab Split View 的标签样式。
+
+https://github.com/user-attachments/assets/74a7ee92-cc47-4864-9fb2-eaf663f0a160
+
+**v5.6.1**
+* 修复了 v5.6.0 中出现的回归问题。在启用 Mica 和垂直标签页时打开标签组预览面板，会导致标签页失去 Mica 背景。
+* 新增在 `uc.flex.fully-hide-toolbox`、`Hide Topbar`、`Hide All` 以及全屏模式下显示标签组预览面板的支持。
+
+**v5.6.0**
+* 扩展了 `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar` 的功能。
+  在水平标签页模式下将此选项设为 `3` 时，可启用新的第三种模式。
+  此模式的布局与模式 `2` 相同，但将鼠标移动到导航栏上时不会再触发标签栏显示，只有当鼠标移动到屏幕顶部边缘时才会显示标签栏。
+  这样可以避免在使用书签栏或操作导航栏时误触发标签栏，导致鼠标位置被迫重新调整。
+  触发距离可通过 `--uc-tabstoolbar-hover-trigger-width` 自行调整。
+* 为 Firefox v145 新增的 **标签组预览面板** 添加了在水平标签页模式下的支持。
+  现在在垂直和水平两种模式中，都可以正常在预览面板中点击和切换标签页。
+* 以上功能基于 [firefox-csshacks](https://github.com/MrOtherGuy/firefox-csshacks)，感谢 **@MrOtherGuy** 的协助。
+* 修复启用 Mica 或自定义壁纸时，导航栏通知无法保持书签栏显示，导致内容区域被额外裁切的问题。
+* 修复 Firefox v146 的变更导致 Sidebery 的新建标签按钮底部出现缝隙的问题。
+* 修复 Firefox v147 的变更导致网页内容区域的圆角与阴影失效的问题。相关问题：[Bug 1941635](https://bugzilla.mozilla.org/show_bug.cgi?id=1941635)
+
+<a href="#updates-top-5.7">🔝 返回本段顶部</a>
+</details>
+
+<a id="updates-top-5.5"></a>
+<details>
+<summary>📦 <b>v5.5.x 更新记录</b></summary>
 
 **v5.5.4**
 * 新增对 Firefox v145 引入的 **标签组预览面板** 功能的支持。
@@ -149,7 +247,7 @@ https://github.com/user-attachments/assets/76110885-18c4-4667-87b3-bb7f7764d452
 * 修复全屏时 UI 主题与网页主题相反导致页面圆角未正确取消的问题。
 * 重构 Mica 背景与自定义壁纸相关代码，性能提升约 4%。
 
-<a href="#updates-top-5.0">🔝 返回本段顶部</a>
+<a href="#updates-top-5.5">🔝 返回本段顶部</a>
 </details>
 
 <a id="updates-top-4.0"></a>
