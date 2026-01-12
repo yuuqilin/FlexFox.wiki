@@ -3,6 +3,222 @@
 This page contains update logs from earlier versions of FlexFox.  
 For the latest changes, see the main README.
 
+<a id="updates-top-6.0"></a>
+<details>
+<summary>📦 <b>Updates in v6.x.x</b></summary>
+
+**v6.0.3**
+* Fixed an issue where the shadow was rendered on the wrong side when `uc.flex.enable-rounded-web-content` was enabled.
+
+## 🦊 v6.0.2
+
+### ⚠️ Breaking Changes
+
+* The `uc.flex.style-urlbar` option has been reworked, including changes to its value range and behavior.
+  * The value range has changed from `0`–`4` to `1`–`4`. The previous behavior of value `0` has been moved to a new option, `uc.flex.auto-hide-urlbar-icons`.
+  * The text-centering behavior previously included in values `2`–`4` has been separated into a new option, `uc.flex.style-urlbar-center-text`.
+  * The updated values now control the URL bar appearance only:
+    * `1` = Flat (default, same as before)
+    * `2` = Inset (embedded look)
+    * `3` = Debossed (pressed-in look)
+    * `4` = Seamless (fully merged into the navigation bar)
+
+### ✨ New
+
+* Added `uc.flex.auto-hide-urlbar-icons` (Boolean), enabled by default, which automatically hides URL bar icons and reveals them with a slide-in animation from both sides when hovering over the URL bar.
+* Added `uc.flex.style-urlbar-center-text` (Boolean) to center the URL bar text.
+
+### 🛠️ Fixed
+
+* Fixed an issue where the Trust Panel icon could not be hidden when `uc.flex.style-urlbar` was set to `4`.
+* Fixed an issue where Sidebery bottom buttons did not show hover highlights when `uc.flex.style-tab-items` was set to `2`. (#31)
+* Fixed an issue where pinned tabs shifted when expanding the pinned tabs separator on hover with `uc.flex.show-pin-tabs-separator-in-expanded-state` enabled.
+* Fixed missing background colors and hover highlights for the Sidebar Toggle Button (Firefox logo) and find bar buttons caused by changes in Firefox Nightly v148. ([Bug 2008041](https://bugzilla.mozilla.org/show_bug.cgi?id=2008041))
+
+**v6.0.1**
+- Fixed layout and styling inconsistencies in Sidebery when **Density** is set to values other than **Default**.
+
+## 🦊 v6.0.0 – Major Feature Update
+
+> [!IMPORTANT]
+> **This update includes several incompatible changes.** Some options have been deprecated or updated, and older Sidebery styles are no longer used. Please read this changelog carefully before updating.
+>
+> After upgrading, **you must remove the old styles from the Sidebery Styles Editor** to avoid conflicts.
+> Go to **Sidebery Navigation bar → Settings (gear icon) → Styles editor**, then delete all legacy styles in the **Sidebar** and **Group Page** tabs.
+>
+> For other languages: **[日本語](https://github.com/yuuqilin/FlexFox/blob/main/README_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.md#-%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1)** | **[简体中文](https://github.com/yuuqilin/FlexFox/blob/main/README_%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87.md#-%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B9)**
+
+---
+
+### 🎨 New: 10 Optional Color Themes
+
+![Image](https://github.com/user-attachments/assets/f5b4550d-8bd6-4f41-8206-7114399d69fe)
+
+* Added `uc.flex.style-sidebar-stripe-color`:
+
+  * Controls the color of the sidebar stripe, sidebar button (Firefox logo), and the bookmark star icon.
+  * In Dark Mode, it also applies to tab borders, backgrounds, highlights, and the Sidebery navigation icon.
+  * Values: `0` = Classic (same as previous versions, default); `1` = Red; `2` = Orange; `3` = Yellow; `4` = Green; `5` = Cyan; `6` = Blue; `7` = Violet; `8` = Purple; `9` = Pink; `10` = Gray.
+
+* Added `uc.flex.style-sidebar-stripe-color-apply-to-all-icons` (Boolean):
+
+  * Applies the sidebar stripe color to all icons.
+  * In Dark Mode, it also applies to URL bar and web area borders.
+  * This option also overrides Firefox's default bookmark star icon color (when `uc.flex.revert-to-original-bookmark-star-icon` is enabled).
+
+* Added `uc.flex.style-sidebar-stripe-color-use-gradient` (Boolean):
+
+  * Applies a gradient variant based on the color selected in `uc.flex.style-sidebar-stripe-color`.
+  * These gradient colors apply to the sidebar stripe, sidebar button icon (Firefox logo), bookmark star icon, and bookmark folder icons.
+
+---
+
+### 🗂 New: “List All Tabs” Button Icons
+
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/b9f8d20d-aa84-4310-97df-b34506971ac6" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/033c7c53-fb3f-4546-8f04-69ad0f9d7046" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/d0932b40-5608-4797-934e-0e1c86ab6a71" />
+
+* Added `uc.flex.style-all-tabs-button`:
+
+  * Sets the icon for the “List All Tabs” button.
+  * Values:
+
+    * `0` = Firefox default icon
+    * `1` = Filter (same as previous versions, default)
+    * `2` = Chevron
+
+---
+
+### 📌 New: Sidebery Collapsed Navigation Icons
+
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/3ed3abf5-b7bb-4dd5-a0e4-99e4060ea7ee" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/166ee87e-4f87-4bff-8989-49f2332e18f8" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/aac5d1da-0b86-4d28-9db0-1e513b55ccea" />
+
+* Added `uc.flex.style-sidebery-nav-icon`:
+
+  * Sets the navigation icon shown when Sidebery is collapsed.
+  * Values:
+
+    * `0` = Use active panel icon (new default)
+    * `1` = Sidebery Logo
+    * `2` = Chevron (previous default)
+
+* Added `uc.flex.style-sidebery-nav-icon-use-active-panel-color` (Boolean):
+
+  * Sets the navigation icon to use the color defined by the current active panel.
+
+---
+
+### 📑 New: Tab Border and Background Styles
+
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/7f4b1374-a183-46f5-86e3-810a88d5a62a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/9717eac6-f2d7-4752-95ec-d64b222dc08a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/99f9f4e6-60d5-4be0-9589-51d108ec199b" />
+
+*(Native Vertical Tabs and Sidebery only)*
+
+* Added `uc.flex.style-tab-items`:
+
+  * Sets the appearance of tab items.
+  * Values:
+
+    * `1` = Pinned tabs: Borders only, no background. In light mode, the border color matches the URL bar border. In dark mode, it matches the sidebar stripe. (Same as previous versions, default)
+
+    * `2` = Pinned tabs: Background only, no borders. In light mode, the background color matches the URL bar background. In dark mode, it matches the sidebar stripe.
+
+      Tabs: Feature smooth hover transition animations, and their borders and highlights use the sidebar stripe color.
+
+---
+
+### 🗃 New: Tab Group Styles
+
+![Image](https://github.com/user-attachments/assets/631e6805-63c3-432d-9988-e551c62f01c7)
+
+*(Native Vertical Tabs only)*
+
+* Added `uc.flex.style-tab-groups`:
+
+  * Sets the appearance of tab groups.
+  * Values:
+
+    * `0` = Tree layout, no expand/collapse indicator
+    * `1` = Tree layout with triangle indicator (same as previous versions, default)
+    * `2` = Box layout with folder icon
+
+* Added `uc.flex.style-tab-groups-add-transition`:
+
+  * Sets the expand/collapse transition and rotating indicator animation for tab groups.
+  * Values:
+
+    * `0` = No transition
+    * `1` = Enable expand/collapse transition
+    * `2` = Enable transition + rotating indicator (default)
+
+* Added `uc.flex.style-tab-groups-center-label-text` (Boolean):
+
+  * Centers the tab group label text.
+
+---
+
+### ⚠️ Breaking Changes
+
+#### Deprecated
+
+The following options are deprecated and no longer have any effect. Please remove them from your Firefox preferences (about:config):
+
+* `uc.flex.style-tab-group`
+
+  * Replaced by:
+
+    * `uc.flex.style-tab-groups`
+    * `uc.flex.style-tab-groups-add-transition`
+    * `uc.flex.style-tab-groups-center-label-text`
+
+* `uc.flex.enable-gradient-highlight`
+
+  * Replaced by `uc.flex.style-sidebar-stripe-color-use-gradient`
+
+* `uc.flex.revert-to-original-sidebar-icon`
+
+  * Its functionality is now included under `uc.flex.style-sidebar-button = 0`.
+
+#### Updated
+
+* `uc.flex.style-sidebar-button`
+
+  * Value range updated from `1–4` to `0–4`
+  * `0` = Firefox default icon
+
+* `uc.flex.show-tab-count-in-alltabs-button`
+
+  * Value range updated from `0–4` to `0–2`
+  * `0` = Do not display tab counter (default)
+  * `1` = Show count of all tabs
+  * `2` = Show count of loaded tabs only
+  * Icon appearance is now controlled by `uc.flex.style-all-tabs-button`.
+
+#### Removed
+
+* The old Sidebery styles that were previously imported through `sidebery-styles.json` have now been fully migrated to `uc-sidebery.css`. Starting from v6, FlexFox no longer relies on styles injected via the Sidebery Styles Editor.
+
+  * If you are upgrading from an earlier version, please delete the legacy styles still remaining in the Sidebery Styles Editor after updating to avoid unnecessary CSS overhead and potential conflicts.
+  * From v6 onward, `sidebery-styles.json` is no longer provided. New installations only need to import `sidebery-settings.json`.
+  * After that, you can completely disable FlexFox's default Sidebery styling with `uc.flex.skip-loading-uc-sidebery.css`, allowing more flexibility when combining other custom styles.
+
+---
+
+### 🛠 Improvements and Fixes
+
+* Various visual refinements and bug fixes.
+* Added styling support for the new **Trust Panel** feature introduced in Nightly v148. This feature is controlled by `browser.urlbar.trustPanel.featureGate` and will be enabled by default in v148.
+* Fixed a regression introduced in Nightly v148: when hovering over pinned tabs in native vertical tabs, the sidebar would not maintain the hover state and would automatically collapse.
+  Related: [Bug 2000063](https://bugzilla.mozilla.org/show_bug.cgi?id=2000063).
+
+<a href="#updates-top-6.0">🔝 Back to top of this section</a>
+</details>
+
 <a id="updates-top-5.7"></a>
 <details>
 <summary>📦 <b>Updates in v5.7.x</b></summary>

@@ -3,6 +3,220 @@
 本页面汇总了 FlexFox 较早版本的更新记录。  
 关于最新版本的更新内容，请参见主仓库的 README。
 
+<a id="updates-top-6.0"></a>
+<details>
+<summary>📦 <b>v6.x.x 更新记录</b></summary>
+
+**v6.0.3**
+* 修复启用 `uc.flex.enable-rounded-web-content` 时，阴影显示在错误一侧的问题。
+
+## 🦊 v6.0.2
+
+### ⚠️ 不兼容变更
+
+* 调整了 `uc.flex.style-urlbar` 选项的取值范围及其功能行为。
+  * 取值范围由原来的 `0`–`4` 修改为 `1`–`4`。原本数值 `0` 的功能已拆分为新的选项 `uc.flex.auto-hide-urlbar-icons`。
+  * 原先包含在数值 `2`–`4` 中的文字居中功能，已拆分为新的选项 `uc.flex.style-urlbar-center-text`。
+  * 调整后的取值仅用于控制地址栏的外观：
+    * `1` = Flat（默认，与旧版相同）
+    * `2` = Inset（嵌入式外观）
+    * `3` = Debossed（凹陷式外观）
+    * `4` = Seamless（与导航栏完全融合的外观）
+
+### ✨ 新增
+
+* 新增 `uc.flex.auto-hide-urlbar-icons` (布尔值)，此选项默认启用，会自动隐藏地址栏图标，并在鼠标悬停于地址栏时以从左右滑入的动画方式显示。
+* 新增 `uc.flex.style-urlbar-center-text` (布尔值)，用于将地址栏文字居中显示。
+
+### 🛠️ 修复
+
+* 修复当 `uc.flex.style-urlbar` 设置为 `4` 时，Trust Panel 图标无法隐藏的问题。
+* 修复当 `uc.flex.style-tab-items` 设置为 `2` 时，Sidebery 底部按钮无法显示悬停高亮的问题。 (#31)
+* 修复在启用 `uc.flex.show-pin-tabs-separator-in-expanded-state` 时，鼠标悬停展开固定标签页分隔线会导致固定标签页发生偏移的问题。
+* 修复因 Firefox Nightly v148 的变更，导致侧栏切换按钮（Firefox 图标）以及查找栏按钮缺失背景颜色和悬停高亮的问题。 ([Bug 2008041](https://bugzilla.mozilla.org/show_bug.cgi?id=2008041))
+
+**v6.0.1**
+- 修复了在将 Sidebery 的 **排列方式** 设置为 **默认** 以外选项时出现的布局与样式不一致问题。
+
+## 🦊 v6.0.0 – 重大功能更新
+
+> [!IMPORTANT]
+> **本次更新包含不兼容变更。** 部分选项已被废弃或调整，旧的 Sidebery 样式也已不再使用。更新前请仔细阅读本次更新日志。
+>
+> 更新后，为避免冲突，请务必 **删除 Sidebery 样式编辑器中的旧样式**。
+> 打开 **Sidebery 导航栏 → 设置（齿轮图标）→ 样式编辑器**，然后删除 **侧边栏** 和 **分组页面** 两个页面中的所有旧样式。
+
+---
+
+### 🎨 新增：10 种可选颜色主题
+
+![Image](https://github.com/user-attachments/assets/f5b4550d-8bd6-4f41-8206-7114399d69fe)
+
+* 新增选项 `uc.flex.style-sidebar-stripe-color`：
+
+  * 控制侧边栏彩带、侧边栏按钮（Firefox 图标）以及地址栏书签星标的颜色。
+  * 在暗色模式下，还会应用于标签页的边框、背景、高亮和 Sidebery 导航图标。
+  * 数值：`0` = Classic（与旧版相同，默认值）；`1` = Red；`2` = Orange；`3` = Yellow；`4` = Green；`5` = Cyan；`6` = Blue；`7` = Violet；`8` = Purple；`9` = Pink；`10` = Gray。
+
+* 新增选项 `uc.flex.style-sidebar-stripe-color-apply-to-all-icons`（布尔值）：
+
+  * 将侧边栏彩带颜色应用到所有图标。
+  * 在暗色模式下，也会应用于地址栏和网页区域的边框。
+  * 当启用 `uc.flex.revert-to-original-bookmark-star-icon` 时，此选项也会覆盖 Firefox 默认的书签星标颜色。
+
+* 新增选项 `uc.flex.style-sidebar-stripe-color-use-gradient`（布尔值）：
+
+  * 根据 `uc.flex.style-sidebar-stripe-color` 选择的颜色应用对应的渐变样式。
+  * 渐变颜色会作用于侧边栏彩带、侧边栏按钮图标（Firefox 图标）、地址栏书签星标以及书签文件夹图标。
+
+---
+
+### 🗂 新增：“列出所有标签页”按钮图标
+
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/b9f8d20d-aa84-4310-97df-b34506971ac6" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/033c7c53-fb3f-4546-8f04-69ad0f9d7046" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/d0932b40-5608-4797-934e-0e1c86ab6a71" />
+
+* 新增选项 `uc.flex.style-all-tabs-button`：
+
+  * 设置 “列出所有标签页” 按钮的图标。
+  * 数值：
+
+    * `0` = Firefox 默认图标
+    * `1` = 筛选图标（与旧版相同，默认值）
+    * `2` = V 形箭头图标
+
+---
+
+### 📌 新增：Sidebery 收起状态的导航图标
+
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/3ed3abf5-b7bb-4dd5-a0e4-99e4060ea7ee" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/166ee87e-4f87-4bff-8989-49f2332e18f8" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/aac5d1da-0b86-4d28-9db0-1e513b55ccea" />
+
+* 新增选项 `uc.flex.style-sidebery-nav-icon`：
+
+  * 设置 Sidebery 收起状态下显示的导航图标。
+  * 数值：
+
+    * `0` = 使用当前活动面板图标（新默认值）
+    * `1` = Sidebery Logo
+    * `2` = V 形箭头图标（旧默认值）
+
+* 新增选项 `uc.flex.style-sidebery-nav-icon-use-active-panel-color`（布尔值）：
+
+  * 让导航图标使用当前活动面板所设置的颜色。
+
+---
+
+### 📑 新增：标签页的边框与背景样式
+
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/7f4b1374-a183-46f5-86e3-810a88d5a62a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/9717eac6-f2d7-4752-95ec-d64b222dc08a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/99f9f4e6-60d5-4be0-9589-51d108ec199b" />
+
+*(仅限原生垂直标签页和 Sidebery)*
+
+* 新增选项 `uc.flex.style-tab-items`：
+
+  * 设置标签页的外观。
+  * 数值：
+
+    * `1` = 固定标签页： 仅显示边框，无背景。亮色模式下边框颜色与地址栏边框一致，暗色模式下与侧边栏彩带一致。（与旧版相同，默认值）
+
+    * `2` = 固定标签页： 仅显示背景，无边框。亮色模式下背景颜色与地址栏背景一致，暗色模式下与侧边栏彩带一致。
+
+      标签页： 所有标签页都带有平滑的悬停过渡动画，其边框和高亮使用侧边栏彩带的颜色。
+
+---
+
+### 🗃 新增：标签页群组样式
+
+![Image](https://github.com/user-attachments/assets/631e6805-63c3-432d-9988-e551c62f01c7)
+
+*(仅限原生垂直标签页)*
+
+* 新增选项 `uc.flex.style-tab-groups`：
+
+  * 设置标签页群组的外观。
+  * 数值：
+
+    * `0` = 树状布局，无展开/折叠指示图标
+    * `1` = 树状布局，带三角指示图标（与旧版相同，默认值）
+    * `2` = 盒子布局，带文件夹图标
+
+* 新增选项 `uc.flex.style-tab-groups-add-transition`：
+
+  * 设置标签页群组展开/折叠时的过渡动画和旋转指示图标的效果。
+  * 数值：
+
+    * `0` = 不启用动画
+    * `1` = 启用展开/折叠动画
+    * `2` = 启用动画 + 旋转指示图标（默认值）
+
+* 新增选项 `uc.flex.style-tab-groups-center-label-text`（布尔值）：
+
+  * 设置标签页群组的标签文字居中显示。
+
+---
+
+### ⚠️ 不兼容变更
+
+#### 已废弃选项
+
+以下选项已废弃且不再生效，请从 Firefox 高级首选项（about:config）中移除：
+
+* `uc.flex.style-tab-group`
+
+  * 功能已由以下选项替代：
+
+    * `uc.flex.style-tab-groups`
+    * `uc.flex.style-tab-groups-add-transition`
+    * `uc.flex.style-tab-groups-center-label-text`
+
+* `uc.flex.enable-gradient-highlight`
+
+  * 改由 `uc.flex.style-sidebar-stripe-color-use-gradient` 控制
+
+* `uc.flex.revert-to-original-sidebar-icon`
+
+  * 功能已合并至 `uc.flex.style-sidebar-button = 0`
+
+#### 更新选项
+
+* `uc.flex.style-sidebar-button`
+
+  * 数值范围由 `1–4` 更新为 `0–4`
+  * `0` = Firefox 默认图标
+
+* `uc.flex.show-tab-count-in-alltabs-button`
+
+  * 数值范围由 `0–4` 更新为 `0–2`
+  * `0` = 不显示标签页计数（默认值）
+  * `1` = 显示所有标签页数量
+  * `2` = 仅显示已加载标签页数量
+  * 图标外观由 `uc.flex.style-all-tabs-button` 控制
+
+#### 移除选项
+
+* 旧版通过 `sidebery-styles.json` 导入到 Sidebery 样式编辑器的样式已全部迁移至 `uc-sidebery.css`。从 v6 开始，FlexFox 不再依赖 Sidebery 样式编辑器注入的样式。
+
+  * 升级自旧版本的用户请在更新后删除 Sidebery 样式编辑器中的旧版样式，以避免冗馀的 CSS 负担及样式冲突。
+  * v6 及以后版本不再提供 `sidebery-styles.json`，新安装只需导入 `sidebery-settings.json`。
+  * 此后用户可以通过 `uc.flex.skip-loading-uc-sidebery.css` 完全停用 FlexFox 默认的 Sidebery 样式，从而更灵活地搭配其他自定义样式。
+
+---
+
+### 🛠 改进与修复
+
+* 多项视觉细节优化和问题修复。
+* 为 Nightly v148 新增的地址栏 Trust Panel 功能提供样式支持。该功能由 `browser.urlbar.trustPanel.featureGate` 控制，并将在 v148 中默认启用。
+* 修复 Nightly v148 引起的回退：当鼠标移动到原生垂直标签页的固定标签页上时，标签栏无法保持悬停状态并会自动折叠的问题。
+  相关： [Bug 2000063](https://bugzilla.mozilla.org/show_bug.cgi?id=2000063)
+
+<a href="#updates-top-6.0">🔝 返回本段顶部</a>
+</details>
+
 <a id="updates-top-5.7"></a>
 <details>
 <summary>📦 <b>v5.7.x 更新记录</b></summary>

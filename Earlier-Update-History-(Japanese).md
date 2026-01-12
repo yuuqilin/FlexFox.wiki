@@ -3,6 +3,224 @@
 このページには、FlexFox の過去バージョンに関する更新履歴がまとめられています。  
 最新の変更については、README をご確認ください。
 
+<a id="updates-top-6.0"></a>
+<details>
+<summary>📦 <b>v6.x.xの更新</b></summary>
+
+**v6.0.3**
+* `uc.flex.enable-rounded-web-content` を有効にした際、シャドウが誤った側に表示される問題を修正しました。
+
+## 🦊 v6.0.2
+
+### ⚠️ 互換性のない変更
+
+* `uc.flex.style-urlbar` オプションの値の範囲および動作仕様を変更しました。
+  * 値の範囲を従来の `0`～`4` から `1`～`4` に変更しました。値 `0` が持っていた機能は、新しいオプション `uc.flex.auto-hide-urlbar-icons` に分離されています。
+  * 値 `2`～`4` に含まれていたテキスト中央揃えの機能は、新しいオプション `uc.flex.style-urlbar-center-text` に分離されました。
+  * 変更後の値は、URL バーの外観のみを制御します。
+    * `1` = Flat（既定、従来と同じ）
+    * `2` = Inset（バーが埋め込まれたデザイン）
+    * `3` = Debossed（凹んだデザイン）
+    * `4` = Seamless（ナビゲーションバーと一体化したデザイン）
+
+### ✨ 新機能
+
+* `uc.flex.auto-hide-urlbar-icons` (Boolean) を追加しました。既定で有効で、アドレスバーのアイコンを自動的に非表示にし、アドレスバーにカーソルを合わせると左右からスライドするアニメーションで表示されます。
+* `uc.flex.style-urlbar-center-text` (Boolean) を追加しました。URL バーのテキストを中央揃えにします。
+
+### 🛠️ 修正
+
+* `uc.flex.style-urlbar` を `4` に設定した場合に、Trust Panel アイコンが非表示にならない問題を修正しました。
+* `uc.flex.style-tab-items` を `2` に設定した場合に、Sidebery の下部ボタンでホバー時のハイライトが表示されない問題を修正しました。 (#31)
+* `uc.flex.show-pin-tabs-separator-in-expanded-state` が有効な場合に、ピン留めタブの区切り線をカーソルで展開するとピン留めタブがずれる問題を修正しました。
+* Firefox Nightly v148 の変更により、サイドバートグルボタン（Firefox ロゴ）および検索バーのボタンで背景色とホバー時のハイライトが表示されなくなる問題を修正しました。 ([Bug 2008041](https://bugzilla.mozilla.org/show_bug.cgi?id=2008041))
+
+**v6.0.1**
+- Sidebery の **密度** を **デフォルト** 以外に設定した際に発生していたレイアウトや表示の不整合を修正しました。
+
+## 🦊 v6.0.0 – 主要機能アップデート
+
+> [!IMPORTANT]
+> **今回のアップデートには互換性のない変更が含まれています。** いくつかのオプションが廃止または変更され、古い Sidebery スタイルは使用されなくなりました。アップデートの前に、この変更履歴をよくお読みください。
+>
+> アップデート後は、競合を防ぐために **必ず Sidebery のスタイルエディターから古いスタイルを削除してください。**
+> **Sidebery のナビゲーションバー → 設定（歯車アイコン） → スタイルエディター** に進み、**「サイドバー」** と **「グループページ」** のタブ内に残っている旧スタイルをすべて削除してください。
+
+---
+
+### 🎨 新機能: 10 種類のカラーテーマ
+
+![Image](https://github.com/user-attachments/assets/f5b4550d-8bd6-4f41-8206-7114399d69fe)
+
+* `uc.flex.style-sidebar-stripe-color` を追加:
+
+  * サイドバーのストライプ、サイドバーボタン（Firefox ロゴ）、ブックマークスターアイコンの色を制御します。
+  * ダークモードでは、タブの枠線、背景、ハイライト、そして Sidebery のナビゲーションアイコンにも適用されます。
+  * 値: `0` = クラシック（従来バージョンと同じ・デフォルト）; `1` = レッド; `2` = オレンジ; `3` = イエロー; `4` = グリーン; `5` = シアン; `6` = ブルー; `7` = バイオレット; `8` = パープル; `9` = ピンク; `10` = グレー
+
+* `uc.flex.style-sidebar-stripe-color-apply-to-all-icons`（Boolean）を追加:
+
+  * サイドバーストライプの色をすべてのアイコンに適用します。
+  * ダークモードでは、アドレスバーや Web 領域の枠線にも適用されます。
+  * また、このオプションは `uc.flex.revert-to-original-bookmark-star-icon` が有効な場合でも、Firefox デフォルトのブックマークスターアイコンの色を上書きします。
+
+* `uc.flex.style-sidebar-stripe-color-use-gradient`（Boolean）を追加:
+
+  * `uc.flex.style-sidebar-stripe-color` で選択した色に基づいたグラデーション表現を適用します。
+  * このグラデーションは、サイドバーストライプ、サイドバーボタンアイコン（Firefox ロゴ）、ブックマークスターアイコン、そしてブックマークフォルダアイコンに適用されます。
+
+---
+
+### 🗂 新機能: 「すべてのタブを表示」ボタンのアイコン
+
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/b9f8d20d-aa84-4310-97df-b34506971ac6" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/033c7c53-fb3f-4546-8f04-69ad0f9d7046" />
+<img width="106" height="108" alt="Image" src="https://github.com/user-attachments/assets/d0932b40-5608-4797-934e-0e1c86ab6a71" />
+
+* `uc.flex.style-all-tabs-button` を追加:
+
+  * 「すべてのタブを表示」ボタンのアイコンを設定します。
+  * 値:
+
+    * `0` = Firefox デフォルトのアイコン
+    * `1` = フィルター（従来バージョンと同じ・デフォルト）
+    * `2` = シェブロン
+
+---
+
+### 📌 新機能: Sidebery 折りたたみ時のナビゲーションアイコン
+
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/3ed3abf5-b7bb-4dd5-a0e4-99e4060ea7ee" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/166ee87e-4f87-4bff-8989-49f2332e18f8" />
+<img width="56" height="106" alt="Image" src="https://github.com/user-attachments/assets/aac5d1da-0b86-4d28-9db0-1e513b55ccea" />
+
+* `uc.flex.style-sidebery-nav-icon` を追加:
+
+  * Sidebery が折りたたまれている時に表示されるナビゲーションアイコンを設定します。
+  * 値:
+
+    * `0` = アクティブパネルのアイコンを使用（新しいデフォルト）
+    * `1` = Sidebery ロゴ
+    * `2` = シェブロン（以前のデフォルト）
+
+* `uc.flex.style-sidebery-nav-icon-use-active-panel-color`（Boolean）を追加:
+
+  * 現在のアクティブパネルの色をナビゲーションアイコンに適用します。
+
+---
+
+### 📑 新機能: タブの枠線・背景スタイル
+
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/7f4b1374-a183-46f5-86e3-810a88d5a62a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/9717eac6-f2d7-4752-95ec-d64b222dc08a" />
+<img width="276" height="298" alt="Image" src="https://github.com/user-attachments/assets/99f9f4e6-60d5-4be0-9589-51d108ec199b" />
+
+*(ネイティブ垂直タブおよび Sidebery のみ)*
+
+* `uc.flex.style-tab-items` を追加:
+
+  * タブ項目の見た目を設定します。
+  * 値:
+
+    * `1` = ピン留めタブ： 枠線のみ、背景なし。ライトテーマではアドレスバーの枠線色と一致し、ダークテーマではサイドバーストライプの色と一致します。（従来バージョンと同じ・デフォルト）
+
+    * `2` = ピン留めタブ： 背景のみ、枠線なし。ライトテーマではアドレスバーの背景色と一致し、ダークテーマではサイドバーストライプの色と一致します。
+
+      タブ： すべてのタブに滑らかなホバーアニメーションが適用され、枠線とハイライトにはサイドバーストライプの色が使用されます。
+
+---
+
+### 🗃 新機能: タブグループスタイル
+
+![Image](https://github.com/user-attachments/assets/631e6805-63c3-432d-9988-e551c62f01c7)
+
+*(ネイティブ垂直タブのみ)*
+
+* `uc.flex.style-tab-groups` を追加:
+
+  * タブグループの見た目を設定します。
+  * 値:
+
+    * `0` = ツリーレイアウト（展開/折りたたみインジケーターなし）
+    * `1` = ツリーレイアウト（三角形のインジケーター付き、従来のデフォルト）
+    * `2` = ボックスレイアウト（フォルダアイコン付き）
+
+* `uc.flex.style-tab-groups-add-transition` を追加:
+
+  * タブグループの展開・折りたたみ時のトランジションと、インジケーターの回転アニメーションを設定します。
+  * 値:
+
+    * `0` = トランジションなし
+    * `1` = 展開/折りたたみトランジションを有効化
+    * `2` = トランジション + 回転インジケーター（デフォルト）
+
+* `uc.flex.style-tab-groups-center-label-text`（Boolean）を追加:
+
+  * タブグループのラベルテキストを中央揃えにします。
+
+---
+
+### ⚠️ 互換性のない変更
+
+#### 廃止
+
+以下のオプションは廃止され、現在は効果がありません。Firefox の高度な設定（about:config）から削除してください。
+
+* `uc.flex.style-tab-group`
+
+  * 置き換え先:
+
+    * `uc.flex.style-tab-groups`
+    * `uc.flex.style-tab-groups-add-transition`
+    * `uc.flex.style-tab-groups-center-label-text`
+
+* `uc.flex.enable-gradient-highlight`
+
+  * `uc.flex.style-sidebar-stripe-color-use-gradient` に置き換えられました。
+
+* `uc.flex.revert-to-original-sidebar-icon`
+
+  * この機能は `uc.flex.style-sidebar-button = 0` に統合されました。
+
+---
+
+#### 更新
+
+* `uc.flex.style-sidebar-button`
+
+  * 値の範囲を `1–4` から `0–4` に更新
+  * `0` = Firefox デフォルトのアイコン
+
+* `uc.flex.show-tab-count-in-alltabs-button`
+
+  * 値の範囲を `0–4` から `0–2` に更新
+  * `0` = タブ数を表示しない（デフォルト）
+  * `1` = すべてのタブ数を表示
+  * `2` = 読み込み済みタブのみ表示
+  * アイコンの外観は `uc.flex.style-all-tabs-button` で設定します。
+
+---
+
+#### 削除
+
+* これまで `sidebery-styles.json` を通してインポートしていた古い Sidebery 用スタイルは、すべて `uc-sidebery.css` に移行されました。v6 以降、FlexFox は Sidebery スタイルエディター経由で注入するスタイルに依存しなくなります。
+
+  * 以前のバージョンからアップグレードした場合、これらのレガシースタイルは Sidebery のスタイルエディター内に残ったままになります。アップデート後は、不要な CSS の処理を避け、競合を防ぐため削除することを推奨します。
+  * v6 以降は `sidebery-styles.json` は提供されません。新規導入の場合は `sidebery-settings.json` をインポートするだけで完了します。
+  * その後、`uc.flex.skip-loading-uc-sidebery.css` を使用することで、FlexFox のデフォルト Sidebery スタイルを完全に無効化でき、他のカスタムスタイルとの組み合わせをより柔軟に行えます。
+
+---
+
+### 🛠 改善と修正
+
+* さまざまなビジュアル改善および不具合修正。
+* Nightly v148 で追加された新機能 **Trust Panel** に対応。この機能は `browser.urlbar.trustPanel.featureGate` により制御されており、v148 ではデフォルトで有効化される予定です。
+* Nightly v148 で発生したリグレッションを修正：ネイティブ垂直タブでピン留めタブにホバーした際、サイドバーが展開状態を維持できず、自動的に折りたたまれてしまう問題です。
+  関連: [Bug 2000063](https://bugzilla.mozilla.org/show_bug.cgi?id=2000063)
+
+<a href="#updates-top-6.0">🔝 セクションの先頭へ戻る</a>
+</details>
+
 <a id="updates-top-5.7"></a>
 <details>
 <summary>📦 <b>v5.7.xの更新</b></summary>
