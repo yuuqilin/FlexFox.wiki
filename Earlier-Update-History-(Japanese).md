@@ -7,6 +7,24 @@
 <details>
 <summary>📦 <b>v6.x.xの更新</b></summary>
 
+**v6.0.5**
+
+* Firefox v148 の変更により発生した回帰を修正しました。新しいタブページの検索ボックスのスタイルが適用されなくなっていました。([Bug 2002027](https://bugzilla.mozilla.org/show_bug.cgi?id=2002027))
+* `uc.flex.style-urlbar-center-text` を有効にした際のアドレスバーのテキスト中央配置の計算方法を調整しました。
+
+## v6.0.4
+
+### ✨ 新機能（ネイティブ垂直タブおよび Sidebery のみ）
+
+![Image](https://github.com/user-attachments/assets/596ef515-6d39-4a00-a7eb-c7e60c13f68d)
+
+* 新しいオプション `uc.flex.style-tab-items-add-hover-trail`（Boolean）を追加:
+
+  * タブにホバー時のトレイル効果を制御します。
+  * これまでは `uc.flex.style-tab-items = 2` の場合にのみ有効でした。
+  * 現在は、任意のタブスタイルで独立して有効化または無効化できます。
+  * デフォルトで有効。`false` に設定すると無効化できます。
+
 **v6.0.3**
 * `uc.flex.enable-rounded-web-content` を有効にした際、シャドウが誤った側に表示される問題を修正しました。
 

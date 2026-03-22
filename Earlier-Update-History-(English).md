@@ -7,6 +7,24 @@ For the latest changes, see the main README.
 <details>
 <summary>📦 <b>Updates in v6.x.x</b></summary>
 
+**v6.0.5**
+
+* Fixed a regression introduced by Firefox v148 changes that caused the New Tab page search box styling to stop working. ([Bug 2002027](https://bugzilla.mozilla.org/show_bug.cgi?id=2002027))
+* Adjusted the text centering calculation in the address bar when `uc.flex.style-urlbar-center-text` is enabled.
+
+## v6.0.4
+
+### ✨ New (Native Vertical Tabs and Sidebery only)
+
+![Image](https://github.com/user-attachments/assets/596ef515-6d39-4a00-a7eb-c7e60c13f68d)
+
+* Added a new option `uc.flex.style-tab-items-add-hover-trail` (Boolean):
+
+  * Controls the trailing effect when hovering over tabs. 
+  * Previously, this effect was only active when `uc.flex.style-tab-items = 2`.
+  * Now, the effect can be independently enabled or disabled for any tab style.
+  * Enabled by default. Set to `false` to disable it.
+
 **v6.0.3**
 * Fixed an issue where the shadow was rendered on the wrong side when `uc.flex.enable-rounded-web-content` was enabled.
 

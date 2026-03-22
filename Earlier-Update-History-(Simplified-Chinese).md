@@ -7,6 +7,24 @@
 <details>
 <summary>📦 <b>v6.x.x 更新记录</b></summary>
 
+**v6.0.5**
+
+* 修复由 Firefox v148 变更引入的回退问题，该问题导致新标签页搜索框样式失效。([Bug 2002027](https://bugzilla.mozilla.org/show_bug.cgi?id=2002027))
+* 调整启用 `uc.flex.style-urlbar-center-text` 时地址栏文字居中的计算方式。
+
+## v6.0.4
+
+### ✨ 新增（仅限原生垂直标签页和 Sidebery）
+
+![Image](https://github.com/user-attachments/assets/596ef515-6d39-4a00-a7eb-c7e60c13f68d)
+
+* 新增选项 `uc.flex.style-tab-items-add-hover-trail`（布尔值）：
+
+  * 控制标签页悬停时的拖尾效果。
+  * 过去该效果仅在 `uc.flex.style-tab-items = 2` 时启用。
+  * 现在可以在任意标签样式下独立开启或关闭该效果。
+  * 默认启用，设置为 `false` 可关闭。
+
 **v6.0.3**
 * 修复启用 `uc.flex.enable-rounded-web-content` 时，阴影显示在错误一侧的问题。
 
