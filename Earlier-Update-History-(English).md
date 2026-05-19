@@ -7,6 +7,15 @@ For the latest changes, see the main README.
 <details>
 <summary>📦 <b>Updates in v6.x.x</b></summary>
 
+**v6.0.6**
+
+- Improvement: When applying a web content outline (`uc.flex.style-web-content-outline = 2`), the expanded auto-hidden Bookmarks Toolbar no longer covers the top border.
+- Fixes:
+  - Native vertical tabs could not expand. (Nightly v150, [Bug 2013773](https://bugzilla.mozilla.org/show_bug.cgi?id=2013773))
+  - Context menu icons were not tinted by `uc.flex.style-sidebar-stripe-color`. (Beta v149, [Bug 2012180](https://bugzilla.mozilla.org/show_bug.cgi?id=2012180))
+  - Restored the Find in Page checkboxes in Split View. (Release v147, [Bug 1987142](https://bugzilla.mozilla.org/show_bug.cgi?id=1987142))
+- Temporary mitigation: Web content cannot be fully rounded when `uc.flex.enable-rounded-web-content` is enabled.
+
 **v6.0.5**
 
 * Fixed a regression introduced by Firefox v148 changes that caused the New Tab page search box styling to stop working. ([Bug 2002027](https://bugzilla.mozilla.org/show_bug.cgi?id=2002027))

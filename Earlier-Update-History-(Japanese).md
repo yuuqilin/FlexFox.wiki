@@ -7,6 +7,15 @@
 <details>
 <summary>📦 <b>v6.x.xの更新</b></summary>
 
+**v6.0.6**
+
+- 改善: Web コンテンツにアウトライン（`uc.flex.style-web-content-outline = 2`）を適用した際、自動非表示のブックマークツールバーを展開しても上部の枠線が覆われないようにしました。
+- 修正:
+  - ネイティブ垂直タブが展開できない問題を修正しました。（Nightly v150、[Bug 2013773](https://bugzilla.mozilla.org/show_bug.cgi?id=2013773)）
+  - コンテキストメニューのアイコンに `uc.flex.style-sidebar-stripe-color` の色が適用されない問題を修正しました。（Beta v149、[Bug 2012180](https://bugzilla.mozilla.org/show_bug.cgi?id=2012180)）
+  - 「分割ビュー」での「ページ内検索」のチェックボックスを再表示しました。（Release v147、[Bug 1987142](https://bugzilla.mozilla.org/show_bug.cgi?id=1987142)）
+- 一時的な対応: `uc.flex.enable-rounded-web-content` を有効にしている場合、Web コンテンツの角丸が完全に適用されない問題を一時的に緩和しました。
+
 **v6.0.5**
 
 * Firefox v148 の変更により発生した回帰を修正しました。新しいタブページの検索ボックスのスタイルが適用されなくなっていました。([Bug 2002027](https://bugzilla.mozilla.org/show_bug.cgi?id=2002027))
