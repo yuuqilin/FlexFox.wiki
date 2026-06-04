@@ -7,6 +7,27 @@
 <details>
 <summary>📦 <b>v6.x.xの更新</b></summary>
 
+**v6.0.8**
+
+- v150 の変更により、カスタム壁紙機能が動作しなくなっていた問題を修正しました。[Bug 2005854](https://bugzilla.mozilla.org/show_bug.cgi?id=2005854)
+- `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3` と `uc.flex.auto-hide-navbar-and-keep-horizontal-tabs = 1` を同時に有効化した際に、ブックマークツールバーの背景画像がずれる問題を修正しました。
+- 新しいタブページおよびアドオンマネージャーのスタイルを調整しました。
+- コンテキストメニュー項目のアイコンを追加しました。
+
+**v6.0.7**
+
+- v149 の不具合により、「タブ読み込み中の白い背景のちらつきを防ぐ」機能が動作しなくなっていた問題を修正しました。[Bug 2027798](https://bugzilla.mozilla.org/show_bug.cgi?id=2027798)
+- v150 の変更により、水平タブモードでナビゲーションバーを展開した際に、テーマの背景画像が表示されなくなる問題を修正しました。[Bug 1952602](https://bugzilla.mozilla.org/show_bug.cgi?id=1952602)
+- v151 の変更により、Search Mode Switcher のスタイルが適用されなくなっていた問題を修正しました。[Bug 1998985](https://bugzilla.mozilla.org/show_bug.cgi?id=1998985)
+- v151 の変更により、URL バーのスタイルが適用されなくなっていた問題を修正しました。[Bug 2008598](https://bugzilla.mozilla.org/show_bug.cgi?id=2008598)
+- v151 の変更により、`uc.flex.menu-item-spacing` オプションおよびパネルのスタイルが動作しなくなっていた問題を修正しました。[Bug 2019097](https://bugzilla.mozilla.org/show_bug.cgi?id=2019097)
+- v152 の変更により、Findbar ボタンのホバー時のハイライトが表示されなくなっていた問題を修正しました。[Bug 2017970](https://bugzilla.mozilla.org/show_bug.cgi?id=2017970)
+- v152 の変更により、タブにカーソルを合わせた際の背景色トランジションアニメーションが動作しなくなっていた問題を修正しました。[Bug 2023619](https://bugzilla.mozilla.org/show_bug.cgi?id=2023619)
+- Nightly v152 の変更により、ツールバーの背景色が消失し、テーマの背景画像がずれる問題を修正しました。[Bug 2034495](https://bugzilla.mozilla.org/show_bug.cgi?id=2034495)
+- 水平タブモードでブックマークツールバーを展開した際に、下部のアウトラインがずれる問題を修正しました。
+- `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3` 使用時に、ブックマークツールバーの背景画像がずれる問題を修正しました。
+- 最近の Firefox バージョンで追加された複数のメニュー項目にアイコンを追加しました
+
 **v6.0.6**
 
 - 改善: Web コンテンツにアウトライン（`uc.flex.style-web-content-outline = 2`）を適用した際、自動非表示のブックマークツールバーを展開しても上部の枠線が覆われないようにしました。

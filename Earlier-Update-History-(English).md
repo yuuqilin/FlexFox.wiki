@@ -7,6 +7,27 @@ For the latest changes, see the main README.
 <details>
 <summary>📦 <b>Updates in v6.x.x</b></summary>
 
+**v6.0.8**
+
+- Fixed an issue introduced in v150 that broke the Custom Wallpaper feature. [Bug 2005854](https://bugzilla.mozilla.org/show_bug.cgi?id=2005854)
+- Fixed a misaligned bookmarks toolbar background image when both `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3` and `uc.flex.auto-hide-navbar-and-keep-horizontal-tabs = 1` are enabled.
+- Updated the styling for the New Tab page and the Add-ons Manager.
+- Added an icon for a context menu item.
+
+**v6.0.7**
+
+- Fixed an issue introduced in v149 where the "prevent white background flashing while tabs are loading" feature stopped working. [Bug 2027798](https://bugzilla.mozilla.org/show_bug.cgi?id=2027798)
+- Fixed an issue introduced in v150 where the navigation bar lost the theme background image when expanded in horizontal tabs mode. [Bug 1952602](https://bugzilla.mozilla.org/show_bug.cgi?id=1952602)
+- Fixed an issue introduced in v151 that broke the styling of the Search Mode Switcher. [Bug 1998985](https://bugzilla.mozilla.org/show_bug.cgi?id=1998985)
+- Fixed an issue introduced in v151 that broke the styling of the URL bar. [Bug 2008598](https://bugzilla.mozilla.org/show_bug.cgi?id=2008598)
+- Fixed an issue introduced in v151 where the `uc.flex.menu-item-spacing` option and panel styling no longer worked. [Bug 2019097](https://bugzilla.mozilla.org/show_bug.cgi?id=2019097)
+- Fixed an issue introduced in v152 where Findbar buttons no longer showed hover highlights. [Bug 2017970](https://bugzilla.mozilla.org/show_bug.cgi?id=2017970)
+- Fixed an issue introduced in v152 where the tab hover background transition animation no longer worked. [Bug 2023619](https://bugzilla.mozilla.org/show_bug.cgi?id=2023619)
+- Fixed issues introduced in Nightly v152 where toolbar background colors disappeared and theme background images became misaligned. [Bug 2034495](https://bugzilla.mozilla.org/show_bug.cgi?id=2034495)
+- Fixed a misaligned bottom outline when the bookmarks toolbar is expanded in horizontal tabs mode.
+- Fixed a misaligned bookmarks toolbar background image when `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3`.
+- Added icons for several new menu items introduced in recent Firefox versions.
+
 **v6.0.6**
 
 - Improvement: When applying a web content outline (`uc.flex.style-web-content-outline = 2`), the expanded auto-hidden Bookmarks Toolbar no longer covers the top border.

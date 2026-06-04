@@ -7,6 +7,27 @@
 <details>
 <summary>📦 <b>v6.x.x 更新记录</b></summary>
 
+**v6.0.8**
+
+- 修复了因 v150 的变更导致 Custom Wallpaper（自定义壁纸）功能失效的问题。[Bug 2005854](https://bugzilla.mozilla.org/show_bug.cgi?id=2005854)
+- 修复了同时启用 `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3` 和 `uc.flex.auto-hide-navbar-and-keep-horizontal-tabs = 1` 时，书签工具栏背景图片错位的问题。
+- 调整了新标签页和附加组件管理器的样式。
+- 为一个右键菜单项添加了图标。
+
+**v6.0.7**
+
+- 修复了因 v149 的 bug 导致“防止标签页加载过程中出现白色背景闪烁”功能失效的问题。[Bug 2027798](https://bugzilla.mozilla.org/show_bug.cgi?id=2027798)
+- 修复了因 v150 的变更导致水平标签页模式下，导航栏展开时丢失主题背景图片的问题。[Bug 1952602](https://bugzilla.mozilla.org/show_bug.cgi?id=1952602)
+- 修复了因 v151 的变更导致 Search Mode Switcher 样式失效的问题。[Bug 1998985](https://bugzilla.mozilla.org/show_bug.cgi?id=1998985)
+- 修复了因 v151 的变更导致 URL 栏样式失效的问题。[Bug 2008598](https://bugzilla.mozilla.org/show_bug.cgi?id=2008598)
+- 修复了因 v151 的变更导致 `uc.flex.menu-item-spacing` 选项失效，以及面板样式失效的问题。[Bug 2019097](https://bugzilla.mozilla.org/show_bug.cgi?id=2019097)
+- 修复了因 v152 的变更导致 Findbar 按钮悬停高亮消失的问题。[Bug 2017970](https://bugzilla.mozilla.org/show_bug.cgi?id=2017970)
+- 修复了因 v152 的变更导致标签页悬停时的背景颜色过渡动画失效的问题。[Bug 2023619](https://bugzilla.mozilla.org/show_bug.cgi?id=2023619)
+- 修复了因 Nightly v152 的变更导致工具栏背景颜色消失，以及主题背景图片错位的问题。[Bug 2034495](https://bugzilla.mozilla.org/show_bug.cgi?id=2034495)
+- 修复了水平标签页模式下，书签工具栏展开时底部边框（outline）错位的问题。
+- 修复了 `uc.flex.auto-hide-horizontal-tabs-and-keep-navbar = 3` 时，书签工具栏背景图片错位的问题。
+- 为多个 Firefox 新版本新增的菜单项添加了图标。
+
 **v6.0.6**
 
 - 改进：启用网页内容外框（`uc.flex.style-web-content-outline = 2`）时，展开自动隐藏的书签栏不再覆盖顶部边框。
