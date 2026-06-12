@@ -3,9 +3,171 @@
 本页面汇总了 FlexFox 较早版本的更新记录。  
 关于最新版本的更新内容，请参见主仓库的 README。
 
+<a id="updates-top-6.5"></a>
+<details>
+<summary>📦 <b>v6.5.x 更新记录</b></summary>
+
+**v6.5.1**
+
+* 修复了 Beta v152 中引入的问题：书签菜单的背景模糊效果消失，以及面板边框颜色外溢。([Bug 2017979](https://bugzilla.mozilla.org/show_bug.cgi?id=2017979))
+* 调整 macOS 下 Sidebar Button 的位置。(#35)
+
+**Credits**
+
+以下资源曾用于 v6.5 更新日志中的 **🎬 Feature Showcase Video**。
+
+由于原更新日志遗漏了相关署名信息，因此在此补充列出，方便有需要的用户查找视频中使用的主题、壁纸、软件和音乐来源。
+
+**Firefox 主题**
+
+* Animated│Geometric Hexagon
+
+  * https://addons.mozilla.org/firefox/addon/animated-geometric-hexagon
+
+* Black Rain (Animated) Night Edition
+
+  * https://addons.mozilla.org/firefox/addon/blk-r-animated-night-edition
+
+**动态壁纸软件**
+
+* Lively Wallpaper
+
+  * https://github.com/rocksdanister/lively
+
+**静态壁纸**
+
+* Opera GX
+
+  * https://www.opera.com/gx
+
+**动态壁纸**
+
+* Summer Village Coastal Live Wallpaper
+
+  * https://moewalls.com/lifestyle/summer-village-coastal-live-wallpaper
+
+**背景音乐**
+
+* Malmen, Joule - "Tomorrow Without You" (XM, 2009) [Oscilloscope Visualization]
+
+  * https://www.youtube.com/watch?v=5kwlIAVPYmg
+
+## 🦊 v6.5.0 系列 – 重大功能更新
+
+### 🎬 功能演示视频
+
+v6.5 新功能演示：
+
+https://github.com/user-attachments/assets/64be5a0e-f97e-4257-aac8-63245791d07b
+
+如需更好的画质，请在 YouTube 观看：
+
+[YouTube Link](https://www.youtube.com/watch?v=lhf1mpXDIOM)
+
+### 🧊 改进：Mica 背景支持所有主题
+
+* 新增 `uc.flex.browser-mica-force-enabled-on-all-themes`：
+
+  * Firefox 默认仅在主题设置为 `系统主题 — 自动` 时启用 Mica 背景。
+  * 启用此选项后，Mica 可在所有主题下生效。
+  * 可将 Mica 与 Windows 的亮色 / 暗色主题设置解耦，改为使用当前 Firefox 主题配色。
+  * 需要同时启用 Firefox 原生选项 `widget.windows.mica`。
+
+### 🖼️ 改进：支持动态壁纸
+
+* 扩展 `uc.flex.browser-wallpaper-enabled`：
+
+  * 壁纸现已支持多种图片格式，包括动态图片。
+  * JPG / WebP / PNG / APNG / AVIF / GIF / Animated WebP：
+
+    * 将文件重命名为 `main-image-*.jpg`，其中 `*` 对应索引编号 `1-9`。
+    * 文件扩展名统一使用 `.jpg`。
+    * 放置于 `../icons/wallpaper/` 目录。
+  * SVG：
+
+    * 将文件重命名为 `main-image-*.svg`。
+    * 文件扩展名必须为 `.svg`。
+    * 需要同时启用 `uc.flex.browser-wallpaper-svg-enabled`。
+  * 动态壁纸素材可从 [Motion Backgrounds](https://motionbgs.com/) 下载。
+  * 可使用 [FFmpeg](https://ffmpeg.org/) 或 [ScreenToGif](https://github.com/NickeManarin/ScreenToGif/) 将 MP4 转换为动态 WebP 图片。
+  * 壁纸默认启用 Acrylic 模糊效果，以模拟 Mica 的视觉效果。
+  * 如需显示清晰的壁纸，请启用 `uc.flex.browser-wallpaper-acrylic-disabled`。
+
+### 🖼️ 改进：支持使用当前主题背景作为壁纸
+
+* 扩展 `uc.flex.browser-wallpaper-index`：
+
+  * 数值范围由 `1-9` 扩展为 `0-9`。
+  * 默认值改为 `0`。
+  * 设置为 `0` 时，将使用当前 Firefox 主题背景图片作为整个浏览器的壁纸。
+  * 设置为 `1-9` 时，可使用自定义壁纸搭配当前主题配色。
+
+* 新增 `uc.flex.browser-wallpaper-align-horizontal`：
+
+  * 设置壁纸适应浏览器窗口时的水平对齐方式。
+  * 字符串值：
+
+    * `'auto'` 或 `'0'` = 自动（默认）
+    * `'left'` 或 `'1'` = 左对齐
+    * `'center'` 或 `'2'` = 居中
+    * `'right'` 或 `'3'` = 右对齐
+
+### 👁️ 改进：轻量级透明网页修复功能
+
+* 新增快捷键和工具栏按钮 `Solid Page`：
+
+  * 侧边栏和网页内容区域显示 Mica 或壁纸时，需要启用 `browser.tabs.allow_transparent_browser`。
+  * 启用后，部分网站会因为缺少实色背景而完全透明，导致内容难以阅读。
+  * 这一副作用降低了 Mica 和壁纸功能在日常浏览中的实用性。
+  * 使用 [UltimaDark](https://addons.mozilla.org/firefox/addon/ultimadark/) 或 [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) 可以解决这一问题。
+  * 不过这些扩展可能会影响页面加载性能。
+  * v6.5 新增轻量级修复功能 `Solid Page`。
+  * 虽然无法保存网站级设置，但可快速切换实色背景。
+  * 对性能没有任何影响。
+  * 使用方法：安装 [UserChrome Toggle Extended](https://addons.mozilla.org/firefox/addon/userchrome-toggle-extended/)，并参考下方图片进行配置。
+  * 请记得点击左上角的 `Apply changes` 使配置生效。
+  * 默认快捷键为 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>6</kbd>，可在齿轮按钮菜单中的 **管理扩展快捷键** 里修改。
+
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/userchrome-toggle-extended-solid-page.webp" alt="userchrome-toggle-extended-solid-page.webp" width="50%" />  
+
+* 新增 `uc.flex.browser-solid-page-color-scheme`：
+
+  * 设置 `Solid Page` 的颜色方案。
+  * 数值：
+
+    * `0` = 强制深色
+    * `1` = 强制浅色（默认）
+    * `2` = 跟随 Firefox 的“网站外观”设置
+
+### 📄 改进：增加支持显示 Mica 和壁纸的页面
+
+* 所有 Firefox 内置 `about:` 页面现已支持 Mica 和壁纸。
+* 完整列表可通过 `about:about` 查看。
+* 新增对 Sidebery Group Page（分组页面）的支持。
+
+### 🛠️ 修复
+
+* 修复 macOS 下红绿灯按钮消失的问题。 (#35)
+* 修复 macOS 下侧边栏按钮样式失效的问题。
+* 修复 macOS 下水平标签页无法展开的问题。
+* 修复多种情况下工具栏和侧边栏展开背景变透明的问题。
+* 修复书签工具栏显示模式不是 `始终显示` 时引发的多个布局问题。
+* 修复使用水平标签页并启用新版侧边栏时的多个布局问题。
+* 修复 v6.0.7 引入的回归问题，导致 Firefox ESR 140 地址栏按钮样式失效。
+* 修复 Firefox Beta v152 变更导致的侧边栏按钮样式问题。[Bug 2028947](https://bugzilla.mozilla.org/show_bug.cgi?id=2028947)
+* 修复 Firefox Nightly v153 变更导致的 `about:` 页面样式问题。[Bug 1987439](https://bugzilla.mozilla.org/show_bug.cgi?id=1987439)
+
+### ⚡ 优化
+
+* 重构了大量代码，降低复杂度并提高可维护性。
+* 但没有明显的性能提升。
+
+<a href="#updates-top-6.5">🔝 返回本段顶部</a>
+</details>
+
 <a id="updates-top-6.0"></a>
 <details>
-<summary>📦 <b>v6.x.x 更新记录</b></summary>
+<summary>📦 <b>v6.0.x 更新记录</b></summary>
 
 **v6.0.8**
 

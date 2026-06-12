@@ -3,9 +3,169 @@
 このページには、FlexFox の過去バージョンに関する更新履歴がまとめられています。  
 最新の変更については、README をご確認ください。
 
+<a id="updates-top-6.5"></a>
+<details>
+<summary>📦 <b>v6.5.xの更新</b></summary>
+
+**v6.5.1**
+
+* Beta v152 で導入された、ブックマークメニューのブラー効果が消失し、パネルの枠線カラーがはみ出して表示される問題を修正しました。([Bug 2017979](https://bugzilla.mozilla.org/show_bug.cgi?id=2017979))
+* macOS における Sidebar Button の位置を調整しました。(#35)
+
+**Credits**
+
+以下は、v6.5 のリリースノートに掲載した **🎬 Feature Showcase Video** で使用したリソースのクレジットです。初版のリリースノートで記載が漏れていたため、動画内で使用したテーマ、壁紙、ソフトウェア、音楽の出典を補足いたします。
+
+**Firefox テーマ**
+
+* Animated│Geometric Hexagon
+
+  * https://addons.mozilla.org/firefox/addon/animated-geometric-hexagon
+
+* Black Rain (Animated) Night Edition
+
+  * https://addons.mozilla.org/firefox/addon/blk-r-animated-night-edition
+
+**ライブ壁紙ソフトウェア**
+
+* Lively Wallpaper
+
+  * https://github.com/rocksdanister/lively
+
+**静止画壁紙**
+
+* Opera GX
+
+  * https://www.opera.com/gx
+
+**ライブ壁紙**
+
+* Summer Village Coastal Live Wallpaper
+
+  * https://moewalls.com/lifestyle/summer-village-coastal-live-wallpaper
+
+**BGM**
+
+* Malmen, Joule - "Tomorrow Without You" (XM, 2009) [Oscilloscope Visualization]
+
+  * https://www.youtube.com/watch?v=5kwlIAVPYmg
+
+## 🦊 v6.5.0 シリーズ – メジャーアップデート
+
+### 🎬 機能紹介動画
+
+v6.5 の新機能紹介動画:
+
+https://github.com/user-attachments/assets/64be5a0e-f97e-4257-aac8-63245791d07b
+
+より高画質で視聴する場合:
+
+[YouTube Link](https://www.youtube.com/watch?v=lhf1mpXDIOM)
+
+### 🧊 改善: Mica バックドロップがすべてのテーマで利用可能に
+
+* `uc.flex.browser-mica-force-enabled-on-all-themes` を追加:
+
+  * Firefox の Mica バックドロップは、既定では `システムテーマ — 自動` の場合のみ有効です。
+  * このオプションを有効にすると、すべてのテーマで Mica を利用できます。
+  * Windows のライト / ダークテーマ設定と Mica を切り離し、現在の Firefox テーマカラーと組み合わせて利用できます。
+  * Firefox ネイティブ設定 `widget.windows.mica` を有効にする必要があります。
+
+### 🖼️ 改善: アニメーション壁紙に対応
+
+* `uc.flex.browser-wallpaper-enabled` を拡張:
+
+  * 壁紙は複数の画像形式に対応し、アニメーション画像も利用できます。
+  * JPG / WebP / PNG / APNG / AVIF / GIF / Animated WebP:
+
+    * ファイル名を `main-image-*.jpg` に変更します。`*` は `1-9` のインデックス番号です。
+    * 拡張子は常に `.jpg` を使用します。
+    * `../icons/wallpaper/` に配置します。
+  * SVG:
+
+    * ファイル名を `main-image-*.svg` に変更します。
+    * 拡張子は `.svg` である必要があります。
+    * `uc.flex.browser-wallpaper-svg-enabled` を有効にする必要があります。
+  * アニメーション壁紙素材は [Motion Backgrounds](https://motionbgs.com/) から入手できます。
+  * [FFmpeg](https://ffmpeg.org/) または [ScreenToGif](https://github.com/NickeManarin/ScreenToGif/) を使用して MP4 をアニメーション WebP に変換できます。
+  * 壁紙には既定で Mica の見た目を再現するための Acrylic ブラー効果が適用されます。
+  * ぼかしのない壁紙を表示するには `uc.flex.browser-wallpaper-acrylic-disabled` を有効にしてください。
+
+### 🖼️ 改善: 現在のテーマ背景を壁紙として使用可能に
+
+* `uc.flex.browser-wallpaper-index` を拡張:
+
+  * 値の範囲を `1-9` から `0-9` に拡張しました。
+  * 既定値は `0` に変更されました。
+  * `0` を指定すると、現在の Firefox テーマの背景画像をブラウザー全体の壁紙として使用します。
+  * `1-9` を指定すると、現在のテーマカラーと組み合わせてカスタム壁紙を利用できます。
+
+* `uc.flex.browser-wallpaper-align-horizontal` を追加:
+
+  * 壁紙をウィンドウサイズに合わせてトリミングする際の水平方向の配置を設定します。
+  * 文字列値:
+
+    * `'auto'` または `'0'` = 自動 (既定)
+    * `'left'` または `'1'` = 左寄せ
+    * `'center'` または `'2'` = 中央揃え
+    * `'right'` または `'3'` = 右寄せ
+
+### 👁️ 改善: 透明ページを修正する軽量機能
+
+* ショートカットとツールバーボタン `Solid Page` を追加:
+
+  * サイドバーや Web コンテンツ領域に Mica や壁紙を表示するには、`browser.tabs.allow_transparent_browser` を有効にする必要があります。
+  * 有効化すると、一部のサイトでは背景色がなくなり完全に透明になる場合があります。
+  * この副作用により、Mica や壁紙機能は日常利用では実用性が低くなっていました。
+  * [UltimaDark](https://addons.mozilla.org/firefox/addon/ultimadark/) や [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) を利用すると修正できます。
+  * ただし、これらの拡張機能はページ読み込み速度に影響する場合があります。
+  * v6.5 では軽量な修正機能 `Solid Page` を追加しました。
+  * サイトごとの設定は記憶できませんが、ワンクリックで実色背景へ切り替えられます。
+  * パフォーマンスへの影響はありません。
+  * 使用するには [UserChrome Toggle Extended](https://addons.mozilla.org/firefox/addon/userchrome-toggle-extended/) をインストールし、下の画像を参考に設定してください。
+  * 左上の `Apply changes` を押して設定を適用してください。
+  * 既定のショートカットは <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>6</kbd> です。必要に応じて歯車ボタンのメニュー内にある **拡張機能のショートカットキーの管理** から変更できます。
+
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/userchrome-toggle-extended-solid-page.webp" alt="userchrome-toggle-extended-solid-page.webp" width="50%" />  
+
+* `uc.flex.browser-solid-page-color-scheme` を追加:
+
+  * `Solid Page` のカラースキームを設定します。
+  * 値:
+
+    * `0` = 強制ダーク
+    * `1` = 強制ライト (既定)
+    * `2` = Firefox の「ウェブサイトの外観」設定に従う
+
+### 📄 改善: Mica と壁紙を表示できるページを拡充
+
+* すべての Firefox 組み込み `about:` ページが Mica と壁紙に対応しました。
+* 一覧は `about:about` で確認できます。
+* Sidebery のグループページにも対応しました。
+
+### 🛠️ 修正
+
+* macOS で信号機ボタンが消える問題を修正しました。 (#35)
+* macOS でサイドバーボタンのスタイルが適用されない問題を修正しました。
+* macOS で水平タブが展開できない問題を修正しました。
+* ツールバーやサイドバー展開時の背景が透明になる複数の問題を修正しました。
+* ブックマークツールバーが `常に表示する` 以外の場合に発生する複数のレイアウト問題を修正しました。
+* 水平タブと新しいサイドバーを併用した際の複数のレイアウト問題を修正しました。
+* v6.0.7 の回帰により ESR v140 の URL バーボタンスタイルが失われる問題を修正しました。
+* Firefox Beta v152 の変更によるサイドバーボタンスタイルの問題を修正しました。[Bug 2028947](https://bugzilla.mozilla.org/show_bug.cgi?id=2028947)
+* Firefox Nightly v153 の変更による `about:` ページのスタイル問題を修正しました。[Bug 1987439](https://bugzilla.mozilla.org/show_bug.cgi?id=1987439)
+
+### ⚡ 最適化
+
+* 大規模なコードリファクタリングを行い、複雑さを軽減して保守性を向上させました。
+* ただし、目立ったパフォーマンス向上はありません。
+
+<a href="#updates-top-6.5">🔝 セクションの先頭へ戻る</a>
+</details>
+
 <a id="updates-top-6.0"></a>
 <details>
-<summary>📦 <b>v6.x.xの更新</b></summary>
+<summary>📦 <b>v6.0.xの更新</b></summary>
 
 **v6.0.8**
 

@@ -3,9 +3,169 @@
 This page contains update logs from earlier versions of FlexFox.  
 For the latest changes, see the main README.
 
+<a id="updates-top-6.5"></a>
+<details>
+<summary>📦 <b>Updates in v6.5.x</b></summary>
+
+**v6.5.1**
+
+* Fixed an issue introduced in Beta v152 where bookmark menu blur effects disappeared and panel border colors could bleed outside the panel. ([Bug 2017979](https://bugzilla.mozilla.org/show_bug.cgi?id=2017979))
+* Adjusted the Sidebar Button position on macOS. (#35)
+
+**Credits**
+
+The following credits were omitted from the original v6.5 release notes and are provided here for anyone looking for the themes, wallpapers, software, or music featured in the **🎬 Feature Showcase Video**.
+
+**Firefox Themes**
+
+* Animated│Geometric Hexagon
+
+  * https://addons.mozilla.org/firefox/addon/animated-geometric-hexagon
+
+* Black Rain (Animated) Night Edition
+
+  * https://addons.mozilla.org/firefox/addon/blk-r-animated-night-edition
+
+**Animated Wallpaper Software**
+
+* Lively Wallpaper
+
+  * https://github.com/rocksdanister/lively
+
+**Static Wallpaper**
+
+* Opera GX
+
+  * https://www.opera.com/gx
+
+**Animated Wallpaper**
+
+* Summer Village Coastal Live Wallpaper
+
+  * https://moewalls.com/lifestyle/summer-village-coastal-live-wallpaper
+
+**Background Music**
+
+* Malmen, Joule - "Tomorrow Without You" (XM, 2009) [Oscilloscope Visualization]
+
+  * https://www.youtube.com/watch?v=5kwlIAVPYmg
+
+## 🦊 v6.5.0 Series – Major Feature Update
+
+### 🎬 Feature Showcase Video
+
+Watch the v6.5 feature showcase:
+
+https://github.com/user-attachments/assets/64be5a0e-f97e-4257-aac8-63245791d07b
+
+For better video quality, watch on YouTube:
+
+[YouTube Link](https://www.youtube.com/watch?v=lhf1mpXDIOM)
+
+### 🧊 Improved: Mica Backdrop Works with All Themes
+
+* Added `uc.flex.browser-mica-force-enabled-on-all-themes`:
+
+  * By default, Firefox only enables the Mica backdrop when the theme is set to `System theme — auto`.
+  * This option allows Mica to work with any Firefox theme.
+  * It decouples the Mica backdrop from the Windows light/dark theme setting, allowing Mica to match the active Firefox theme instead.
+  * Requires the native Firefox preference `widget.windows.mica` to be enabled.
+
+### 🖼️ Improved: Animated Wallpaper Support
+
+* Expanded `uc.flex.browser-wallpaper-enabled`:
+
+  * Wallpapers now support multiple image formats, including animated images.
+  * JPG / WebP / PNG / APNG / AVIF / GIF / Animated WebP:
+
+    * Rename the file to `main-image-*.jpg`, where `*` corresponds to index `1-9`.
+    * The file extension must always remain `.jpg`.
+    * Place the file in `../icons/wallpaper/`.
+  * SVG:
+
+    * Rename the file to `main-image-*.svg`.
+    * The file extension must be `.svg`.
+    * Requires `uc.flex.browser-wallpaper-svg-enabled` to be enabled.
+  * Animated wallpaper resources can be downloaded from [Motion Backgrounds](https://motionbgs.com/).
+  * MP4 videos can be converted into animated WebP images using [FFmpeg](https://ffmpeg.org/) or [ScreenToGif](https://github.com/NickeManarin/ScreenToGif/).
+  * Wallpapers use an acrylic blur effect by default to mimic the Mica appearance.
+  * To display wallpapers without blur, enable `uc.flex.browser-wallpaper-acrylic-disabled`.
+
+### 🖼️ Improved: Use the Current Theme Background as Wallpaper
+
+* Expanded `uc.flex.browser-wallpaper-index`:
+
+  * The value range has been expanded from `1-9` to `0-9`.
+  * The default value is now `0`.
+  * Setting the value to `0` uses the current Firefox theme background as the browser wallpaper.
+  * Values `1-9` continue to use custom wallpapers while preserving the active theme colors.
+
+* Added `uc.flex.browser-wallpaper-align-horizontal`:
+
+  * Controls horizontal alignment when wallpapers are cropped to fit the browser window.
+  * String values:
+
+    * `'auto'` or `'0'` = Automatic (default)
+    * `'left'` or `'1'` = Align left
+    * `'center'` or `'2'` = Center
+    * `'right'` or `'3'` = Align right
+
+### 👁️ Improved: Lightweight Fix for Transparent Pages
+
+* Added the `Solid Page` shortcut and toolbar button:
+
+  * Displaying Mica or wallpapers inside the sidebar and web content area requires enabling `browser.tabs.allow_transparent_browser`.
+  * Some websites become fully transparent when this preference is enabled, making content difficult to read.
+  * This limitation has historically reduced the practicality of Mica and wallpaper features for daily browsing.
+  * [UltimaDark](https://addons.mozilla.org/firefox/addon/ultimadark/) or [Dark Reader](https://addons.mozilla.org/firefox/addon/darkreader/) can solve this issue.
+  * However, these extensions may impact page loading performance.
+  * v6.5 introduces a lightweight built-in solution called `Solid Page`.
+  * It does not support per-site settings, but provides an instant toggle for applying a solid page background.
+  * The feature has virtually no performance impact.
+  * To use it, install [UserChrome Toggle Extended](https://addons.mozilla.org/firefox/addon/userchrome-toggle-extended/) and configure it using the image below.
+  * Remember to click `Apply changes` in the upper-left corner for the configuration to take effect.
+  * The default shortcut is <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>6</kbd> and can be customized through **Manage Extension Shortcuts** in the gear button menu.
+
+    <img src="https://github.com/yuuqilin/media-assets/raw/FlexFox/assets/userchrome-toggle-extended-solid-page.webp" alt="userchrome-toggle-extended-solid-page.webp" width="50%" />  
+
+* Added `uc.flex.browser-solid-page-color-scheme`:
+
+  * Controls the color scheme used by `Solid Page`.
+  * Values:
+
+    * `0` = Force dark
+    * `1` = Force light (default)
+    * `2` = Follow Firefox's 'Website appearance' setting
+
+### 📄 Improved: More Pages Support Mica and Wallpapers
+
+* All built-in `about:` pages now support Mica backdrops and wallpapers.
+* A complete list can be viewed from `about:about`.
+* Added support for Sidebery Group Pages.
+
+### 🛠️ Fixed
+
+* Fixed missing traffic-light window controls on macOS. (#35)
+* Fixed sidebar button styling issues on macOS.
+* Fixed horizontal tabs not expanding correctly on macOS.
+* Fixed multiple cases where toolbar and sidebar expansion backgrounds became transparent.
+* Fixed several layout issues when the bookmark toolbar display mode was not set to `Always Show`.
+* Fixed multiple layout issues when using horizontal tabs together with the revamped sidebar.
+* Fixed a regression introduced in v6.0.7 that broke URL bar button styling on Firefox ESR 140.
+* Fixed sidebar button styling issues caused by Firefox Beta 152 changes. [Bug 2028947](https://bugzilla.mozilla.org/show_bug.cgi?id=2028947)
+* Fixed `about:` page styling issues caused by Firefox Nightly 153 changes. [Bug 1987439](https://bugzilla.mozilla.org/show_bug.cgi?id=1987439)
+
+### ⚡ Optimized
+
+* Refactored a large amount of code to reduce complexity and improve maintainability.
+* However, there are no noticeable performance improvements.
+
+<a href="#updates-top-6.5">🔝 Back to top of this section</a>
+</details>
+
 <a id="updates-top-6.0"></a>
 <details>
-<summary>📦 <b>Updates in v6.x.x</b></summary>
+<summary>📦 <b>Updates in v6.0.x</b></summary>
 
 **v6.0.8**
 
