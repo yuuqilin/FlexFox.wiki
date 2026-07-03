@@ -1,10 +1,12 @@
 # FlexFox Wiki  
 [English](./Home) | [日本語](./Home-(Japanese)) | [简体中文](./Home-(Simplified-Chinese))
 
-**FlexFox** は、実用性、柔軟性、そして軽快なパフォーマンスに重点を置いた軽量な Firefox テーマです。
+**FlexFox** は、アクセシビリティを維持しながら画面の有効スペースを最大限に活用するための、軽量な Firefox userChrome テーマです。
 
 ## 🧭 はじめに  
-FlexFox の概要と、Firefox の使用体験をどのように向上させるかについて説明します。
+FlexFox の主な機能と設計方針を簡単に確認できます。
+
+- [主な機能と特徴](https://github.com/yuuqilin/FlexFox/blob/main/README_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.md#-主な機能と特徴)
 
 ## 🕒 更新履歴  
 リリースごとの変更点や更新内容を掲載しています。
@@ -12,11 +14,12 @@ FlexFox の概要と、Firefox の使用体験をどのように向上させる�
 - [[過去の更新履歴|Earlier-Update-History-(Japanese)]]
 
 ## 📘 ユーザーガイド  
-セットアップ手順、カスタマイズ方法、使用例などを紹介します。
+インストール方法、設定リファレンス、FlexFox の実用的な使い方ガイドをまとめています。
 
-## ❓ よくある質問  
-よくある質問とその対処法をまとめています。
+- [インストールとアップデート](https://github.com/yuuqilin/FlexFox/blob/main/README_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.md#-インストールとアップデート)
+- [設定項目一覧](https://github.com/yuuqilin/FlexFox/blob/main/docs/OPTIONS_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.md)
+- [実用ガイド](https://github.com/yuuqilin/FlexFox/blob/main/docs/USAGE_%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88.md)
 
 ## 🌐 その他のリソース  
 - [GitHub リポジトリ](https://github.com/yuuqilin/FlexFox)  
-- [Issue トラッカー](https://github.com/yuuqilin/FlexFox/issues)
+- [問題報告](https://github.com/yuuqilin/FlexFox/issues)
